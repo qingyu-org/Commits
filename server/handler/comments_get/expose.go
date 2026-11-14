@@ -47,7 +47,16 @@ func FindComments(dao *dao.Dao, opts QueryOptions, pg FindOptions) ([]entity.Com
 	// Subsequent query
 	commentDTOs := dao.BuildCommentDTOs(comments)
 	if pg.Nested {
-		commentDTOs = findNestedChildren(dao, commentDTOs, scopes)
+		var extraRootIDs []uint
+		if opts.SplitAIAssistant && opts.Scope == ScopePage {
+			// Assistant roots are intentionally excluded from the regular list, but
+			// replies from normal users must remain visible there.
+			dao.DB().Model(&entity.Comment{}).
+				Where("site_name = ? AND page_key = ? AND rid = 0 AND user_id IN ?",
+					opts.PagePayload.SiteName, opts.PagePayload.PageKey, dao.GetAIAssistantIDs()).
+				Pluck("id", &extraRootIDs)
+		}
+		commentDTOs = findNestedChildren(dao, commentDTOs, scopes, extraRootIDs)
 	} else {
 		commentDTOs = findFlatLinkedComments(dao, commentDTOs, scopes)
 	}

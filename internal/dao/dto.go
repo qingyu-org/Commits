@@ -48,6 +48,7 @@ func (dao *Dao) BuildCommentDTO(c *entity.Comment) entity.CommentDTO {
 		Content:        c.Content,
 		ContentMarked:  markedContent,
 		UserID:         c.UserID,
+		IsAIAssistant:  user.IsAIAssistant,
 		Nick:           user.Name,
 		EmailEncrypted: getCommentEmailHash(user.Email),
 		Link:           user.Link,
@@ -179,14 +180,16 @@ func (dao *Dao) FindAllSiteDTOs() []entity.SiteDTO {
 
 func (dao *Dao) BuildUserDTO(u *entity.User) entity.UserDTO {
 	return entity.UserDTO{
-		ID:           u.ID,
-		Name:         u.Name,
-		Email:        u.Email,
-		Link:         u.Link,
-		BadgeName:    u.BadgeName,
-		BadgeColor:   u.BadgeColor,
-		IsAdmin:      u.IsAdmin,
-		ReceiveEmail: u.ReceiveEmail,
+		ID:            u.ID,
+		Name:          u.Name,
+		Email:         u.Email,
+		Link:          u.Link,
+		BadgeName:     u.BadgeName,
+		BadgeColor:    u.BadgeColor,
+		IsAdmin:       u.IsAdmin,
+		IsAIAssistant: u.IsAIAssistant,
+		HasPassword:   strings.TrimSpace(u.Password) != "",
+		ReceiveEmail:  u.ReceiveEmail,
 	}
 }
 

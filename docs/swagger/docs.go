@@ -717,6 +717,12 @@ const docTemplate = `{
                         "in": "query"
                     },
                     {
+                        "type": "boolean",
+                        "description": "Return AI assistant comments separately",
+                        "name": "split_ai",
+                        "in": "query"
+                    },
+                    {
                         "type": "string",
                         "description": "The site name of your content scope",
                         "name": "site_name",
@@ -738,7 +744,8 @@ const docTemplate = `{
                             "all",
                             "mentions",
                             "mine",
-                            "pending"
+                            "pending",
+                            "ai"
                         ],
                         "type": "string",
                         "description": "Message center show type",
@@ -4117,6 +4124,9 @@ const docTemplate = `{
                 "ip_region": {
                     "type": "string"
                 },
+                "is_ai_assistant": {
+                    "type": "boolean"
+                },
                 "is_allow_reply": {
                     "type": "boolean"
                 },
@@ -4301,6 +4311,9 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "is_admin": {
+                    "type": "boolean"
+                },
+                "is_ai_assistant": {
                     "type": "boolean"
                 },
                 "link": {
@@ -5062,6 +5075,12 @@ const docTemplate = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/entity.CommentDTO"
+                    }
+                },
+                "ai_comments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/entity.CookedComment"
                     }
                 },
                 "count": {
