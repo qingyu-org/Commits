@@ -77,7 +77,7 @@
 "Wrong captcha": "間違ったキャプチャ"
 "Your Code - {{code}}": "あなたのコード - {{code}}"
 "Your authentication token has expired. Please try signing in again.": "認証トークンの有効期限が切れました。もう一度サインインしてください。"
-"Your code is: {{code}}. Use it to verify your email and sign in Artalk. If you didn't request this, simply ignore this message.": "あなたのコードは: {{code}} です。これを使用してメールを確認し、Artalk にサインインしてください。これをリクエストしていない場合は、このメッセージを単に無視してください。"
+"Your code is: {{code}}. Use it to verify your email and sign in Qingyu Comments. If you didn't request this, simply ignore this message.": "あなたのコードは: {{code}} です。これを使用してメールを確認し、清羽评论 にサインインしてください。これをリクエストしていない場合は、このメッセージを単に無視してください。"
 "{{count}} items imported": "{{count}}アイテムがインポートされました"
 "{{done}} of {{total}} done": "{{done}} / {{total}} 完了"
 "{{name}} already exists": "{{name}}はすでに存在します"

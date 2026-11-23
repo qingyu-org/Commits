@@ -1,20 +1,20 @@
-# Artalk Fork
+# 清羽评论
 
-这是基于 [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk) 的个人维护版本。Artalk 是一个可自托管的评论系统，后端使用 Go，前端使用原生 JavaScript，支持 Docker、SQLite/MySQL/PostgreSQL 等部署方式。
+**清羽评论（Qingyu Comments）** 是基于 [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk) 的自维护版本。Artalk 是一个可自托管的评论系统，后端使用 Go，前端使用原生 JavaScript，支持 Docker、SQLite/MySQL/PostgreSQL 等部署方式。
 
 本仓库主要面向后端功能和自用部署场景。前端评论组件、公开 API 以及上游的基础功能保持兼容；Fork 自定义内容集中在评论审核、管理端、登录、图片上传、IP 属地和发布流程。
 
 ## 与上游的关系
 
 - 上游仓库：[ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk)
-- 本仓库：[LiuShen-Fork/Artalk](https://github.com/LiuShen-Fork/Artalk)
+- 本仓库：[qingyu-org/Commits](https://github.com/qingyu-org/Commits)
 - 上游文档：[artalk.js.org](https://artalk.js.org)
 - 上游变更会持续通过 `upstream` 远程同步，Fork 的定制提交会保留在本仓库自己的分支上。
 - 本 Fork 不发布 npm 前端包；前端评论包仍以当前上游版本为基础，主要维护服务端和管理端。
 
 ### 本仓库当前状态
 
-- 基线：`upstream/master`（2026-11-14，`d9b62cba`）。
+- 基线：`upstream/master`（2026-11-22，`d284efa6`）。
 - 提交结构：Fork 的定制内容按功能拆分为 `upstream/master` 之上的若干提交（服务端能力、管理端前端、文档与 CI 各自独立），新增改动继续按功能追加；发生冲突时集中在少数文件，rebase 处理一次即可。
 - 改动规模：约 330 个文件，+23.3k / −9.3k 行。其中服务端约 125 个文件（约 +12.4k 行），管理端 `ui/artalk-sidebar` 约 122 个文件，而访客端 `ui/artalk` 只有 18 个文件、约 110 行改动——评论组件本身与上游基本一致。
 - 管理端：`ui/artalk-sidebar` 已重写为 React 19 + HeroUI v3 + Tailwind CSS v4 + TanStack Router / Query 的控制台，接口仍是同一套 `/api/v2`，页面在组件 iframe 内以 430px 宽度运行，9 种语言齐备且不含任何部署相关的硬编码信息。
@@ -165,7 +165,7 @@ Fork 清理了不适合本仓库的 npm 包、文档、E2E 和部分强绑定上
 1. 创建或更新对应版本标签。
 2. 构建各平台二进制文件。
 3. 创建 GitHub Release 并上传二进制文件。
-4. 构建并推送 Docker 镜像 `willowgod/artalk`。
+4. 构建并推送 Docker 镜像 `willowgod/commits`。
 
 仓库需要配置 Docker Hub 密钥：
 
@@ -225,7 +225,7 @@ docker run -d \
   -e ATK_LOCALE=zh-CN \
   -e ATK_SITE_DEFAULT="我的站点" \
   -e ATK_SITE_URL="https://example.com" \
-  willowgod/artalk
+  willowgod/commits
 ~~~
 
 生产环境建议挂载独立的数据目录，并通过环境变量或配置文件注入数据库、管理员、邮件、OAuth 和 AI 密钥，不要把密钥提交到仓库。

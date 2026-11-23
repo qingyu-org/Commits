@@ -348,7 +348,7 @@ export const fr: MessageSchema = {
     'Nom, icône et phrase de présentation affichés dans la console et sur la page de connexion',
   consoleName: 'Nom du site',
   consoleNameHint:
-    'Affiché dans la barre latérale, les titres de page et la connexion. Vide : Artalk.',
+    'Affiché dans la barre latérale, les titres de page et la connexion. Vide : Qingyu Comments.',
   consoleIcon: 'Icône du site',
   consoleIconHint: "Une URL https ou un chemin du site. Vide : badge avec l'initiale.",
   consoleDescription: 'Description du site',

@@ -328,7 +328,7 @@ export const zhCN: MessageSchema = {
   consoleBrand: '站点信息',
   consoleBrandDesc: '控制台的名称、图标与一句话介绍，会显示在登录页',
   consoleName: '站点名称',
-  consoleNameHint: '显示在侧栏、页面标题和登录页，留空则使用 Artalk',
+  consoleNameHint: '显示在侧栏、页面标题和登录页，留空则使用 清羽评论',
   consoleIcon: '站点图标',
   consoleIconHint: '支持 https 链接或站内路径，留空则使用首字母徽标',
   consoleDescription: '站点描述',

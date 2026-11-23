@@ -13,7 +13,7 @@ import (
 // Bark 发送
 func SendBark(serverURL string, title string, msg string) {
 	if title == "" {
-		title = "Artalk"
+		title = "清羽评论"
 	}
 
 	result, err := http.Get(fmt.Sprintf("%s/%s/%s", strings.TrimSuffix(serverURL, "/"), url.QueryEscape(title), url.QueryEscape(msg)))

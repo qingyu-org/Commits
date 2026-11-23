@@ -341,7 +341,7 @@ export const ptPT: MessageSchema = {
   consoleBrand: 'Identidade do site',
   consoleBrandDesc: 'Nome, ícone e apresentação mostrados na consola e na página de entrada',
   consoleName: 'Nome do site',
-  consoleNameHint: 'Mostrado na barra lateral, nos títulos e na entrada. Vazio: Artalk.',
+  consoleNameHint: 'Mostrado na barra lateral, nos títulos e na entrada. Vazio: Qingyu Comments.',
   consoleIcon: 'Ícone do site',
   consoleIconHint: 'Um URL https ou um caminho do site. Vazio: distintivo com a inicial.',
   consoleDescription: 'Descrição do site',

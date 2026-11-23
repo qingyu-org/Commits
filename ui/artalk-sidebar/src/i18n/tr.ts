@@ -342,7 +342,7 @@ export const tr: MessageSchema = {
   consoleBrandDesc: 'Konsolda ve giriş sayfasında görünen ad, simge ve kısa tanıtım',
   consoleName: 'Site adı',
   consoleNameHint:
-    'Kenar çubuğunda, sayfa başlıklarında ve giriş sayfasında görünür. Boşsa Artalk.',
+    'Kenar çubuğunda, sayfa başlıklarında ve giriş sayfasında görünür. Boşsa 清羽评论.',
   consoleIcon: 'Site simgesi',
   consoleIconHint: 'Bir https adresi veya site içi yol. Boşsa baş harf rozeti.',
   consoleDescription: 'Site açıklaması',

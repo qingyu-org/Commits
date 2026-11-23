@@ -16,7 +16,7 @@ export interface ConsoleSettings {
   js: string
 }
 
-export const DEFAULT_CONSOLE_NAME = 'Artalk'
+export const DEFAULT_CONSOLE_NAME = '清羽评论'
 
 const EMPTY: ConsoleSettings = { name: '', icon: '', description: '', css: '', js: '' }
 

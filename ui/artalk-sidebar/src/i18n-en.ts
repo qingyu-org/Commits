@@ -337,7 +337,7 @@ export const en = {
   consoleBrand: 'Site identity',
   consoleBrandDesc: 'Name, icon and one-liner that brand this console and its sign-in page',
   consoleName: 'Site name',
-  consoleNameHint: 'Shown in the sidebar, page titles and sign-in page. Leave empty to use Artalk.',
+  consoleNameHint: 'Shown in the sidebar, page titles and sign-in page. Leave empty to use Qingyu Comments.',
   consoleIcon: 'Site icon',
   consoleIconHint: 'An https URL or a path on this site. Leave empty to use the letter badge.',
   consoleDescription: 'Site description',

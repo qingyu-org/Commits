@@ -77,7 +77,7 @@
 "Wrong captcha": "Mauvais captcha"
 "Your Code - {{code}}": "Votre code - {{code}}"
 "Your authentication token has expired. Please try signing in again.": "Votre jeton d'authentification a expiré. Veuillez essayer de vous connecter à nouveau."
-"Your code is: {{code}}. Use it to verify your email and sign in Artalk. If you didn't request this, simply ignore this message.": "Votre code est : {{code}}. Utilisez-le pour vérifier votre e-mail et vous connecter à Artalk. Si vous n'avez pas demandé cela, ignorez simplement ce message."
+"Your code is: {{code}}. Use it to verify your email and sign in Qingyu Comments. If you didn't request this, simply ignore this message.": "Votre code est : {{code}}. Utilisez-le pour vérifier votre e-mail et vous connecter à Qingyu Comments. Si vous n'avez pas demandé cela, ignorez simplement ce message."
 "{{count}} items imported": "{{count}} articles importés"
 "{{done}} of {{total}} done": "{{done}} de {{total}} fait"
 "{{name}} already exists": "{{name}} existe déjà"

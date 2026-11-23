@@ -332,7 +332,7 @@ export const ko: MessageSchema = {
   consoleBrand: '사이트 정보',
   consoleBrandDesc: '콘솔과 로그인 페이지에 표시할 이름, 아이콘, 소개 문구',
   consoleName: '사이트 이름',
-  consoleNameHint: '사이드바, 페이지 제목, 로그인 페이지에 표시됩니다. 비우면 Artalk.',
+  consoleNameHint: '사이드바, 페이지 제목, 로그인 페이지에 표시됩니다. 비우면 清羽评论.',
   consoleIcon: '사이트 아이콘',
   consoleIconHint: 'https 주소 또는 사이트 내 경로. 비우면 첫 글자 배지.',
   consoleDescription: '사이트 설명',

@@ -77,7 +77,7 @@
 "Wrong captcha": "驗證碼錯誤"
 "Your Code - {{code}}": "您的代碼 - {{code}}"
 "Your authentication token has expired. Please try signing in again.": "您的身份驗證令牌已過期，請嘗試重新登錄"
-"Your code is: {{code}}. Use it to verify your email and sign in Artalk. If you didn't request this, simply ignore this message.": "您的代碼是：{{code}}。請使用它來驗證您的電子郵件並登錄到Artalk。如果您沒有請求此操作，請忽略此消息。"
+"Your code is: {{code}}. Use it to verify your email and sign in Qingyu Comments. If you didn't request this, simply ignore this message.": "您的代碼是：{{code}}。請使用它來驗證您的電子郵件並登錄到清羽评论。如果您沒有請求此操作，請忽略此消息。"
 "{{count}} items imported": "已導入 {{count}} 個項目"
 "{{done}} of {{total}} done": "已完成 {{done}} 共 {{total}} 個"
 "{{name}} already exists": "{{name}}已存在"

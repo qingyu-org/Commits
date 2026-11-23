@@ -7,7 +7,7 @@ import "strings"
 // 控制台展示什么名字、什么图标、登录页写一句什么介绍，以及管理员想注入的
 // CSS / JS，都放在这里。都是部署级配置，不含任何用户数据。
 type ConsoleConf struct {
-	Name        string `koanf:"name" json:"name"`               // 控制台名称，留空显示 Artalk
+	Name        string `koanf:"name" json:"name"`               // 控制台名称，留空显示 清羽评论
 	Icon        string `koanf:"icon" json:"icon"`               // 站点图标 URL，留空使用字母徽标
 	Description string `koanf:"description" json:"description"` // 站点描述，显示在登录页
 	CSS         string `koanf:"css" json:"css"`                 // 控制台自定义样式

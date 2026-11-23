@@ -328,7 +328,7 @@ export const zhTW: MessageSchema = {
   consoleBrand: '站點資訊',
   consoleBrandDesc: '控制台的名稱、圖示與一句話介紹，會顯示在登入頁',
   consoleName: '站點名稱',
-  consoleNameHint: '顯示在側欄、頁面標題和登入頁，留空則使用 Artalk',
+  consoleNameHint: '顯示在側欄、頁面標題和登入頁，留空則使用 清羽评论',
   consoleIcon: '站點圖示',
   consoleIconHint: '支援 https 連結或站內路徑，留空則使用首字母徽標',
   consoleDescription: '站點描述',

@@ -6,15 +6,15 @@ import {
 import * as Version from '../../code/ArtalkVersion.json'
 
 export const shared = defineConfig({
-  title: 'Artalk',
+  title: '清羽评论',
 
   /* prettier-ignore */
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en' }],
-    ['meta', { property: 'og:title', content: 'Artalk - A Self-hosted Comment System'}],
-    ['meta', { property: 'og:site_name', content: 'Artalk' }],
+    ['meta', { property: 'og:title', content: '清羽评论 - A Self-hosted Comment System'}],
+    ['meta', { property: 'og:site_name', content: '清羽评论' }],
     ['meta', { property: 'og:image', content: 'https://artalk.js.org/assets/images/artalk-banner.png' }],
     ['meta', { property: 'og:url', content: 'https://artalk.js.org/' }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densitydpi=device-dpi' }],
@@ -55,7 +55,7 @@ export const shared = defineConfig({
   metaChunk: true,
 
   themeConfig: {
-    socialLinks: [{ icon: 'github', link: 'https://github.com/ArtalkJS/Artalk' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/qingyu-org/Commits' }],
 
     search: {
       provider: 'algolia',
@@ -73,7 +73,7 @@ export const shared = defineConfig({
     },
     plugins: [
       GitChangelog({
-        repoURL: () => 'https://github.com/ArtalkJS/Artalk',
+        repoURL: () => 'https://github.com/qingyu-org/Commits',
         mapAuthors: [
           {
             name: 'qwqcode',

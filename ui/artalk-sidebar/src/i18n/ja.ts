@@ -336,7 +336,7 @@ export const ja: MessageSchema = {
   consoleBrand: 'サイト情報',
   consoleBrandDesc: 'コンソールとログインページに表示する名前・アイコン・紹介文',
   consoleName: 'サイト名',
-  consoleNameHint: 'サイドバー、ページタイトル、ログインページに表示されます。空欄なら Artalk。',
+  consoleNameHint: 'サイドバー、ページタイトル、ログインページに表示されます。空欄なら 清羽评论。',
   consoleIcon: 'サイトアイコン',
   consoleIconHint: 'https の URL かサイト内パス。空欄なら頭文字のバッジ。',
   consoleDescription: 'サイトの説明',

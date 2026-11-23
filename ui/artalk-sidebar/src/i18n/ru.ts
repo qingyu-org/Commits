@@ -339,7 +339,7 @@ export const ru: MessageSchema = {
   consoleBrand: 'О сайте',
   consoleBrandDesc: 'Название, значок и описание, которые видит пользователь в консоли и при входе',
   consoleName: 'Название сайта',
-  consoleNameHint: 'Показывается в боковой панели, заголовках и при входе. Пусто — Artalk.',
+  consoleNameHint: 'Показывается в боковой панели, заголовках и при входе. Пусто — 清羽评论.',
   consoleIcon: 'Значок сайта',
   consoleIconHint: 'Ссылка https или путь на сайте. Пусто — значок с первой буквой.',
   consoleDescription: 'Описание сайта',

@@ -120,7 +120,7 @@ func AuthEmailSend(app *core.App, router fiber.Router) {
 		if tpl := loadAuthEmailVerifyTemplate(&app.Conf().Auth.Email); tpl != "" {
 			emailBody = utils.RenderMustaches(tpl, tplParams)
 		} else {
-			emailBody = i18n.T("Your code is: {{code}}. Use it to verify your email and sign in Artalk. If you didn't request this, simply ignore this message.", tplParams)
+			emailBody = i18n.T("Your code is: {{code}}. Use it to verify your email and sign in Qingyu Comments. If you didn't request this, simply ignore this message.", tplParams)
 		}
 
 		// Do not write authentication codes or rendered email bodies to logs.

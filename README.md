@@ -2,7 +2,7 @@
 <img src="https://user-images.githubusercontent.com/22412567/171680920-6e74b77c-c565-487b-bff1-4f94976ecbe7.png" alt="Artalk" width="100%">
 </p>
 
-# Artalk Fork
+# 清羽评论 (Qingyu Comments)
 
 [![npm version](https://img.shields.io/npm/v/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
 [![npm downloads](https://img.shields.io/npm/dt/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
@@ -22,19 +22,19 @@ Artalk is an intuitive yet feature-rich comment system, ready for immediate depl
 - 🐳 One-click deployment via Docker, ensuring ease and speed
 - 🌈 Open-source software, self-hosted with privacy as a priority
 
-This repository is a personal-maintained fork of [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk). The upstream client API and core comment functionality remain compatible; this fork focuses on backend features, the administration console, and self-hosted deployments.
+This repository is **清羽评论 (Qingyu Comments)**, a self-maintained fork of [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk). The upstream client API and core comment functionality remain compatible; this fork focuses on backend features, the administration console, and self-hosted deployments.
 
 ## Fork and Upstream
 
 - Upstream repository: [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk)
-- Current repository: [LiuShen-Fork/Artalk](https://github.com/LiuShen-Fork/Artalk)
+- Current repository: [qingyu-org/Commits](https://github.com/qingyu-org/Commits)
 - Upstream documentation: [artalk.js.org](https://artalk.js.org)
 - `master` is based on `upstream/master`; fork-specific commits are kept here and synchronized manually.
 - The fork does not publish a separate npm client package. The frontend client remains based on the upstream package, while the server and administration console are maintained here.
 
 ### Current state of this fork
 
-- Base: `upstream/master` (2026-11-14, `d9b62cba`).
+- Base: `upstream/master` (2026-11-22, `d284efa6`).
 - History: the fork's customizations are split by feature across a handful of commits on top of upstream — server capabilities, administration frontend, documentation and CI — so a later rebase resolves conflicts in a handful of files in one pass.
 - Size: roughly 330 files changed, +23.3k / −9.3k. The server accounts for ~125 files (~+12.4k) and `ui/artalk-sidebar` for ~122 files, while the visitor-facing `ui/artalk` client changes only 18 files by roughly 110 lines — the comment widget itself stays close to upstream.
 - Administration console: `ui/artalk-sidebar` is a React 19 console built on HeroUI v3, Tailwind CSS v4, TanStack Router and TanStack Query. It talks to the same `/api/v2` endpoints as before, runs at 430px inside the widget's iframe, keeps every locale of the widget client and adds no hard-coded deployment details. See [Administration console](#administration-console).

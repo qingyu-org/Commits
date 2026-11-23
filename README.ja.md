@@ -2,7 +2,7 @@
 <img src="https://user-images.githubusercontent.com/22412567/171680920-6e74b77c-c565-487b-bff1-4f94976ecbe7.png" alt="Artalk" width="100%">
 </p>
 
-# Artalk Fork
+# 清羽评论 (Qingyu Comments)
 
 [![npm version](https://img.shields.io/npm/v/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
 [![npm downloads](https://img.shields.io/npm/dt/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
@@ -22,12 +22,12 @@ Artalk は直感的かつ高機能なコメントシステムで、あらゆる�
 - 🐳 Docker によるワンクリックデプロイで、手軽かつ高速に導入できます
 - 🌈 オープンソースソフトウェアで、プライバシーを最優先にセルフホストできます
 
-このリポジトリは [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk) をベースにした個人メンテナンスの Fork です。上流のクライアント API と基本的なコメント機能との互換性を維持し、バックエンド、管理コンソール、セルフホスト運用向けの機能を中心に変更しています。
+このリポジトリは **清羽评论 (Qingyu Comments)** です。[ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk) をベースにした個人メンテナンスの Fork で、上流のクライアント API と基本的なコメント機能との互換性を維持し、バックエンド、管理コンソール、セルフホスト運用向けの機能を中心に変更しています。
 
 ## Fork と上流リポジトリ
 
 - 上流リポジトリ: [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk)
-- 現在のリポジトリ: [LiuShen-Fork/Artalk](https://github.com/LiuShen-Fork/Artalk)
+- 現在のリポジトリ: [qingyu-org/Commits](https://github.com/qingyu-org/Commits)
 - 上流ドキュメント: [artalk.js.org](https://artalk.js.org)
 - `master` は `upstream/master` をベースとしており、Fork 固有のコミットはこのリポジトリに保持して手動で同期しています。
 - 独自の npm クライアントパッケージは公開していません。フロントエンドクライアントは上流版をベースとし、サーバーと管理コンソールをこのリポジトリで保守しています。

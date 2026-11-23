@@ -1,6 +1,6 @@
 # 安全防护
 
-> 本功能由本仓库（LiuShen-Fork）新增，上游 Artalk 没有 `security` 配置段，也不会拦截超限请求。
+> 本功能由本仓库（清羽评论）新增，上游 Artalk 没有 `security` 配置段，也不会拦截超限请求。
 > 它对官方前端组件完全透明：超限时的 `need_captcha` / `img_data` / `iframe` 响应与原有的
 > [验证码](./captcha.md) 逻辑一致，前端无需任何改动。
 
