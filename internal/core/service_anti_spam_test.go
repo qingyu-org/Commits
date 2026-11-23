@@ -61,7 +61,9 @@ func TestModerationServicePersistsProviderDecisions(t *testing.T) {
 				}
 				require.Equal(t, "https://blog.example.org", r.Form.Get("blog"))
 				require.Equal(t, reader.Email, r.Form.Get("comment_author_email"))
-				require.Equal(t, comment.Content, r.Form.Get("comment_content"))
+				// This fork sends the nickname together with the content to every
+				// moderation provider, not only to the AI checker.
+				require.Equal(t, "昵称: Reader\n评论: A comment to moderate", r.Form.Get("comment_content"))
 				return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(tc.response))}, nil
 			})
 

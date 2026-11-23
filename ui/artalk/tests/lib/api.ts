@@ -101,6 +101,7 @@ export function mockApi() {
         badge_color: '',
         badge_name: '',
         is_admin: false,
+        has_password: false,
         receive_email: false,
       },
     }),
