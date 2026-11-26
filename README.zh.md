@@ -4,12 +4,14 @@
 
 本仓库主要面向后端功能和自用部署场景。前端评论组件、公开 API 以及上游的基础功能保持兼容；Fork 自定义内容集中在评论审核、管理端、登录、图片上传、IP 属地和发布流程。
 
+> **升级前请先读：** 可以从上游 Artalk 升级到本 Fork，但本 Fork **不保证持续跟随上游**，升级后也**可能无法降级回上游**。导出格式承诺与上游一致，评论数据可以正常迁移；页面 PV（以及部署层面另行收集的 UV/访问日志）等站点访问数据不在导出范围内，可能因此丢失——需要保留请直接备份数据库文件。详见下文「升级、降级与数据兼容」。
+
 ## 与上游的关系
 
 - 上游仓库：[ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk)
 - 本仓库：[qingyu-org/Commits](https://github.com/qingyu-org/Commits)
 - 上游文档：[artalk.js.org](https://artalk.js.org)
-- 上游变更会持续通过 `upstream` 远程同步，Fork 的定制提交会保留在本仓库自己的分支上。
+- 上游变更会按需手工合并到本仓库，**不承诺持续跟随上游**；Fork 的定制提交会保留在本仓库自己的历史中。升级或降级前请先阅读下面的数据兼容说明。
 - 本 Fork 不发布 npm 前端包；前端评论包仍以当前上游版本为基础，主要维护服务端和管理端。
 
 ### 本仓库当前状态
@@ -19,14 +21,15 @@
 - 改动规模：约 330 个文件，+23.3k / −9.3k 行。其中服务端约 125 个文件（约 +12.4k 行），管理端 `ui/artalk-sidebar` 约 122 个文件，而访客端 `ui/artalk` 只有 18 个文件、约 110 行改动——评论组件本身与上游基本一致。
 - 管理端：`ui/artalk-sidebar` 已重写为 React 19 + HeroUI v3 + Tailwind CSS v4 + TanStack Router / Query 的控制台，接口仍是同一套 `/api/v2`，页面在组件 iframe 内以 430px 宽度运行，9 种语言齐备且不含任何部署相关的硬编码信息。
 - 登录能力：账号登录、社交登录上游本就有；本 Fork 增加的是“登录之后”的自助管理（修改密码、绑定/解绑第三方账号、安全设置页），并把登录、注册入口整合进管理端侧栏，普通用户无需进管理后台即可维护自己的资料。
-- 兼容性：公开 API、评论组件的事件与配置项保持与上游一致；新增能力都是可选项，默认关闭。
+- 兼容性：公开 API、评论组件的 events 与前端配置项保持与上游一致；后端 `artalk.yml` 使用本 Fork 的分组布局，旧版扁平配置会在启动时自动迁移并备份，新增能力都是可选项，默认关闭。
 
-### 硬分叉与数据兼容
+### 升级、降级与数据兼容（升级前请先读）
 
-- 从 **v2.10.1** 起，本仓库与上游进入硬分叉状态：上游改动仍会手工合入，但本 Fork 的数据库结构与配置项会继续领先于上游。
-- **从上游升级到本 Fork 是增量替换。** 换成本仓库编译出的程序、沿用原来的 `artalk.yml` 直接启动即可：启动时自动补齐新增的表与字段（`moderation_logs`、`security_events`、`ip_bans` 三张表和 `users.is_ai_assistant` 等字段），账号绑定表会先清理重复行再加唯一索引；整个过程只新增，不重写、不删除既有数据。新增配置段（`security`、`console`、`http.trusted_proxies` 等）留空即为关闭或沿用原有行为——`security.enabled` 为 `false` 时仍走上游原来的限频逻辑。管理端界面是整体替换，不涉及数据。
-- **不保证数据兼容。** 本 Fork 新增了自己的数据表和字段（`moderation_logs`、`security_events`、`ip_bans` 三张表与 `users.is_ai_assistant`），启动时自动迁移。由本 Fork 写过的数据库不保证能被上游版本直接读取，反向也只对两者共享的 Artalk 数据表成立。跨分叉点升级前请先导出备份。
-- **导出始终可用，且格式与上游一致。** 管理端「迁移」页导出的 `.artrans` 文件由未改动的上游导出逻辑生成，与上游 Artalk 的格式完全相同；导入同样接受上游与本 Fork 的备份，因此数据可以向任一方向迁移。
+- **可以从上游 Artalk 升级到本 Fork。** 换成本仓库编译出的程序、沿用原来的 `artalk.yml` 直接启动即可：启动时会先把旧版扁平配置迁移为 `server` / `storage` / `site` / `content` / `security` / `notify` / `auth` 分组布局，原文件备份为 `artalk.yml.bak-<时间戳>`，旧环境变量名继续可用；同时自动补齐新增的表与字段（`moderation_logs`、`security_events`、`ip_bans` 三张表和 `users.is_ai_assistant` 等字段），账号绑定表会先清理重复行再加唯一索引。数据库只新增、不删除既有数据；配置文件只做结构与键名重排，值保持不变（少量已废弃的键会折叠到新位置，例如 `allow_origins` → `server.trusted_domains`，原文件已先行备份）。新增配置段（`security`、`site.console`、`server.http.trusted_proxies` 等）留空即为关闭或沿用原有行为——`security.enabled` 为 `false` 时仍走上游原来的限频逻辑。管理端界面是整体替换，不涉及数据。
+- **不保证持续跟随上游。** 上游变更会按需手工合并，但本 Fork 的数据库结构、配置项和管理端会继续领先；上游新增的行为不一定会自动出现在这里，也不要把本仓库当成上游的实时镜像。
+- **可能无法降级回上游。** 本 Fork 写过的数据库可能包含上游不认识的表和字段，反向兼容只对两者共享的 Artalk 数据表成立。降级前请先在「数据迁移」页导出，并单独备份数据库文件与 `artalk.yml`。
+- **导出格式承诺与上游一致。** 管理端「迁移」页导出的 `.artrans` 文件由未改动的上游导出逻辑生成，与上游 Artalk 的格式完全相同；导入同样接受上游与本 Fork 的备份，因此评论数据可以向任一方向迁移。
+- **评论数据没问题，站点访问数据可能丢失。** `.artrans` 只遍历评论表，并为每条评论带上对应用户、页面和站点信息；它不包含页面 PV，也不包含部署层面另行收集的 UV 或访问日志，以及本 Fork 新增的审核记录、安全事件与封禁名单。迁移或降级后这些数据不会随导出恢复，需要保留请直接备份数据库文件（例如 SQLite 的 `data/artalk.db`）。
 
 ## 相对上游的改动
 
@@ -45,22 +48,23 @@
 - JSON Schema 和输出结构由 Artalk 内置，固定返回 `sensitive` 与非空的 `reason`，用户只需要填写提示词、模型、API 地址和密钥。`output_format` 可切换 `json_schema` / `json_object`，其中 `json_object` 仅适用于 `chat_completions` 与 `anthropic_messages`。
 - AI 审核提示词可编辑，默认规则覆盖广告推广、垃圾信息、违法、色情、暴力威胁、仇恨骚扰、隐私泄露和政治敏感内容。
 - 思考模式可以配置，默认关闭，以减少审核请求的 token 消耗。
-- AI 请求失败时可按 `moderator.api_fail_block` 决定放行或转为待审。
+- AI 请求失败时可按 `content.moderation.api_fail_block` 决定放行或转为待审。
 
 示例配置：
 
 ~~~yaml
-moderator:
-  ai:
-    enabled: true
-    api_type: responses
-    base_url: https://api.openai.com/v1
-    api_key: "sk-..."
-    model: gpt-5-mini
-    max_tokens: 256
-    disable_thinking: true
-    prompt: >-
-      你是评论内容审核分类器。仅判断昵称和评论正文是否敏感，普通交流和技术讨论返回正常。
+content:
+  moderation:
+    ai:
+      enabled: true
+      api_type: responses
+      base_url: https://api.openai.com/v1
+      api_key: "sk-..."
+      model: gpt-5-mini
+      max_tokens: 256
+      disable_thinking: true
+      prompt: >-
+        你是评论内容审核分类器。仅判断昵称和评论正文是否敏感，普通交流和技术讨论返回正常。
 ~~~
 
 `base_url` 必须填写到 `/v1`，不要在末尾增加斜杠。详细字段可参考 [中文配置示例](./conf/artalk.example.zh-CN.yml) 和 [环境变量文档](./docs/docs/zh/guide/env.md)。
@@ -125,7 +129,7 @@ https://你的 Artalk 地址/api/v2/auth/generic/callback
 - 黑/白名单支持单个 IP 与 CIDR 网段；配置文件中的黑名单同步到内存后只读，手动与自动封禁的条目存入 `ip_bans` 表。
 - 被拦截的请求写入 `security_events` 表（含 IP 属地、路径、UA、站点、账号、计数），按保留天数自动清理，并提供按类型、日期、高频 IP 与高频路径汇总的攻击报表。
 - 管理员与白名单 IP 不计数；只统计写操作请求；启用后原有的 `LimiterGuard` 自动让位，避免重复计数和重复挑战。
-- 管理端「安全防护」页面接管了 `security` 与 `captcha` 两段配置——限频与不计入限频的路径、黑白名单、验证码类型与各服务商密钥、封禁名单、报表与逐条记录——可在线上修改（只补丁这两段 YAML，保留注释，不重启服务）；「系统设置」里不再重复列出这两段。
+- 管理端「安全防护」页面接管了 `security` 段——限频与不计入限频的路径、黑白名单、封禁名单、报表与逐条记录——可在线上修改（只补丁 `security` YAML，保留注释，不重启服务）；验证码的启用开关、类型与服务商密钥属于站点配置，放在「站点配置 → 验证码」中维护。「系统设置」里不再重复列出这两段。
 
 详见 [docs/docs/zh/guide/backend/security.md](docs/docs/zh/guide/backend/security.md)。
 
@@ -140,7 +144,7 @@ https://你的 Artalk 地址/api/v2/auth/generic/callback
 - 评论列表没有重写：页面直接挂载评论组件自己的列表元素，渲染、回复、审核与 AI 助手的行为与公开版本完全一致。
 - 请求依旧走组件的 API 客户端（`ctx.getApi()`），Token、访客凭证与错误提示沿用原逻辑；本次重写没有改动后端。
 - 同一个能力只有一套实现：所有列表共用同一个分页组件（带省略号的页码、首页/末页跳转、总条数与每页条数选择，选择会被记住），评论卡片的样式集中在一份样式表（`src/styles/comments.css`）里，不再出现同一类组件多套设计。
-- 控制台可在「站点配置」页改名称、图标、介绍，并注入自定义 CSS / JS；内容存放在配置文件的 `console` 段，由 `GET/PUT /api/v2/sidebar/console` 读写，名称与介绍也会显示在登录页。
+- 控制台可在「站点配置」页改名称、图标、介绍、验证码，并注入自定义 CSS / JS；站点信息存放在配置文件的 `site.console` 段，验证码存放在 `site.captcha` 段，由 `GET/PUT /api/v2/sidebar/console` 与 `PUT /api/v2/security/config` 读写，名称与介绍也会显示在登录页。
 - 「我的账户」页集中了个人资料、修改密码、第三方绑定与退出登录；右上角头像打开的账户菜单可以直接到这一页、在管理与用户视角间切换，或退出登录。控制台嵌在 iframe 里时，宿主页面的关闭按钮可能盖住头像，但同样的功能在导航和这个页面上都还在。
 - 控制台的 9 种语言必须同步（`src/i18n-en.ts` 定义消息结构），且不含任何与具体部署相关的个人化内容。
 
@@ -149,9 +153,10 @@ https://你的 Artalk 地址/api/v2/auth/generic/callback
 IP 属地支持单独配置 IPv6 的 ip2region `.xdb` 数据库：
 
 ~~~yaml
-ip_region:
-  db_path: ./data/ip2region.xdb
-  db_path_v6: ./data/ip2region_v6.xdb
+site:
+  ip_region:
+    db_path: ./data/ip2region.xdb
+    db_path_v6: ./data/ip2region_v6.xdb
 ~~~
 
 IPv4 使用 `db_path`，IPv6 在配置了 `db_path_v6` 且文件存在时使用 IPv6 数据库；未配置时继续使用原有逻辑。
@@ -222,8 +227,8 @@ docker run -d \
   -p 8080:23366 \
   -v "$(pwd)/data:/data" \
   -e TZ=Asia/Shanghai \
-  -e ATK_LOCALE=zh-CN \
-  -e ATK_SITE_DEFAULT="我的站点" \
+  -e ATK_SERVER_LOCALE=zh-CN \
+  -e ATK_SITE_NAME="我的站点" \
   -e ATK_SITE_URL="https://example.com" \
   willowgod/commits
 ~~~

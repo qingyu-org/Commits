@@ -11,14 +11,15 @@ Artalk 支持对评论和页面进行投票，用户可以点击“赞同”或�
 投票按钮的环境变量：
 
 ```
-ATK_FRONTEND_VOTE=1
+ATK_SITE_FRONTEND_VOTE=1
 ```
 
 投票按钮的配置文件：
 
 ```yaml
-frontend:
-  vote: true
+site:
+  frontend:
+    vote: true
 ```
 
 ### 反对按钮
@@ -28,14 +29,15 @@ frontend:
 反对按钮的环境变量：
 
 ```
-ATK_FRONTEND_VOTE_DOWN=1
+ATK_SITE_FRONTEND_VOTEDOWN=1
 ```
 
 反对按钮的配置文件：
 
 ```yaml
-frontend:
-  voteDown: true
+site:
+  frontend:
+    voteDown: true
 ```
 
 ## 页面投票

@@ -2,24 +2,25 @@
 
 Artalk 提供图片上传功能，支持限制图片大小、上传频率等，你还能结合 UpGit 将图片上传到图床。
 
-你可以在 [控制中心](../frontend/sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](./config.md#图片上传-img_upload) 或 [环境变量](../env.md#图片上传) 进行配置。
+你可以在 [控制中心](../frontend/sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](./config.md) 或 [环境变量](../env.md#图片上传) 进行配置。
 
 ## 配置文件
 
-完整的 `img_upload` 配置如下：
+完整的 `site.img_upload` 配置如下：
 
 ```yaml
-# 图片上传
-img_upload:
-  enabled: true # 总开关
-  path: ./data/artalk-img/ # 图片存放路径
-  max_size: 5 # 图片大小限制 (单位：MB)
-  public_path: null # 指定图片链接基础路径 (默认为 "/static/images/")
-  # 使用 upgit 将图片上传到 GitHub 或图床
-  upgit:
-    enabled: false # 启用 upgit
-    exec: upgit -c <upgit配置文件路径> -t /artalk-img
-    del_local: true # 上传后删除本地的图片
+site:
+  # 图片上传
+  img_upload:
+    enabled: true # 总开关
+    path: ./data/artalk-img/ # 图片存放路径
+    max_size: 5 # 图片大小限制 (单位：MB)
+    public_path: null # 指定图片链接基础路径 (默认为 "/static/images/")
+    # 使用 upgit 将图片上传到 GitHub 或图床
+    upgit:
+      enabled: false # 启用 upgit
+      exec: upgit -c <upgit配置文件路径> -t /artalk-img
+      del_local: true # 上传后删除本地的图片
 ```
 
 ## 使用 Upgit 上传到图床
@@ -36,7 +37,7 @@ export PATH=$PATH:/path/to/upgit
 
 （或者直接移入 `/usr/bin`）
 
-最后，在 Artalk 的 `img_upload.upgit` 字段填入 UpGit 启动参数：
+最后，在 Artalk 的 `site.img_upload.upgit` 字段填入 UpGit 启动参数：
 
 ```yaml
 upgit:
@@ -65,7 +66,7 @@ docker run -d --name artalk -v /path/to/upgit:/usr/bin/upgit -v /path/to/artalk:
 
 ## path
 
-`img_upload.path` 为上传的图片文件「本地存放目录」路径，该目录会被 Artalk 映射到可访问的：
+`site.img_upload.path` 为上传的图片文件「本地存放目录」路径，该目录会被 Artalk 映射到可访问的：
 
 ```
 http://<后端地址>/static/images/

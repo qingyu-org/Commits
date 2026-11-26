@@ -1,109 +1,204 @@
-host: "0.0.0.0"
-port: 23366
-app_key: ""
-debug: false
-locale: zh-CN
-timezone: Asia/Shanghai
-site_default: Default Site
-site_url: ""
-login_timeout: 259200
-db:
-  type: sqlite
-  file: ./data/artalk.db
-  table_prefix: ""
-  name: artalk
-  host: localhost
-  port: 3306
-  user: root
-  password: ""
-  charset: utf8mb4
-  ssl: false
-  prepare_stmt: true
-http:
-  body_limit: 100
-  proxy_header: ""
-  # Addresses whose proxy header is trusted (IP or CIDR). Leave empty only if
-  # Artalk is reached directly, otherwise a client can fake its own IP.
-  trusted_proxies: []
-log:
-  enabled: true
-  filename: ./data/artalk.log
-cache:
-  enabled: false
-  type: builtin
-  expires: 30
-  warm_up: false
-  server: ""
-  redis:
-    network: tcp
-    username: ""
-    password: ""
-    db: 0
-trusted_domains: []
+# Server runtime
+server:
+  host: "0.0.0.0"
+  port: 23366
+  app_key: ""
+  debug: false
+  locale: zh-CN
+  timezone: Asia/Shanghai
+  trusted_domains: []
 
-# Auto-fetch page titles (Disabled by default for security; manual fetching remains available)
-page_title_auto_fetch: false
-ssl:
-  enabled: false
-  cert_path: ""
-  key_path: ""
-moderator:
-  pending_default: false
-  api_fail_block: false
-  akismet_key: ""
-  tencent:
+  # Auto-fetch page titles (Disabled by default for security; manual fetching remains available)
+  page_title_auto_fetch: false
+  ssl:
     enabled: false
-    secret_id: ""
-    secret_key: ""
-    region: ap-guangzhou
-  aliyun:
+    cert_path: ""
+    key_path: ""
+  http:
+    body_limit: 100
+    proxy_header: ""
+    # Addresses whose proxy header is trusted (IP or CIDR). Leave empty only if
+    # Artalk is reached directly, otherwise a client can fake its own IP.
+    trusted_proxies: []
+  log:
+    enabled: true
+    filename: ./data/artalk.log
+
+# Data & cache
+storage:
+  db:
+    type: sqlite
+    file: ./data/artalk.db
+    table_prefix: ""
+    name: artalk
+    host: localhost
+    port: 3306
+    user: root
+    password: ""
+    charset: utf8mb4
+    ssl: false
+    prepare_stmt: true
+  cache:
     enabled: false
-    access_key_id: ""
-    access_key_secret: ""
-    region: cn-shanghai
-  ai:
+    type: builtin
+    expires: 30
+    warm_up: false
+    server: ""
+    redis:
+      network: tcp
+      username: ""
+      password: ""
+      db: 0
+
+# Site & interface
+site:
+  name: Default Site
+  url: ""
+
+  # Console appearance
+  console:
+    name: ""
+    icon: ""
+    description: ""
+    css: ""
+    js: ""
+  frontend:
+    placeholder: ""
+    noComment: ""
+    sendBtn: ""
+    editorTravel: true
+    emoticons: https://cdn.jsdelivr.net/gh/ArtalkJS/Emoticons/grps/default.json
+    vote: true
+    voteDown: false
+    uaBadge: false
+    listSort: true
+    preview: true
+    flatMode: auto
+    darkMode: inherit
+    nestMax: 2
+    nestSort: DATE_ASC
+    gravatar:
+      mirror: https://www.gravatar.com/avatar/
+      params: sha256=1&d=mp&s=240
+    pagination:
+      pageSize: 20
+      readMore: true
+      autoLoad: true
+    heightLimit:
+      content: 300
+      children: 400
+      scrollable: false
+    imgLazyLoad: false
+    reqTimeout: 15000
+    versionCheck: true
+    pluginURLs: []
+
+  img_upload:
+    enabled: true
+    path: ./data/artalk-img/
+    max_size: 5
+    public_path: null
+    rate_limit:
+      enabled: true
+      ip_limit: 20
+      window_seconds: 3600
+    lsky:
+      enabled: false
+      base_url: ""
+      token: ""
+      permission: public
+      strategy_id: 0
+      album_id: 0
+      del_local: true
+    upgit:
+      enabled: false
+      exec: upgit -c UPGIT_CONF_FILE_PATH -t /artalk-img
+      del_local: true
+  captcha:
+    enabled: true
+    always: false
+    captcha_type: image
+    action_limit: 3
+    action_reset: 60
+    turnstile:
+      site_key: ""
+      secret_key: ""
+    recaptcha:
+      site_key: ""
+      secret_key: ""
+    hcaptcha:
+      site_key: ""
+      secret_key: ""
+    geetest:
+      captcha_id: ""
+      captcha_key: ""
+    capjs:
+      key_id: ""
+      secret_key: ""
+      api_endpoint: ""
+
+# Content & moderation
+content:
+  moderation:
+    pending_default: false
+    api_fail_block: false
+    akismet_key: ""
+    tencent:
+      enabled: false
+      secret_id: ""
+      secret_key: ""
+      region: ap-guangzhou
+    aliyun:
+      enabled: false
+      access_key_id: ""
+      access_key_secret: ""
+      region: cn-shanghai
+    ai:
+      enabled: false
+      api_type: responses
+      base_url: "https://api.openai.com/v1"
+      api_key: ""
+      model: ""
+      output_format: json_schema
+      max_tokens: 256
+      disable_thinking: true
+      prompt: |-
+        You are a comment moderation classifier. Classify the supplied nickname and comment as sensitive or non-sensitive only.
+    keywords:
+      enabled: false
+      pending: false
+      files:
+        - ./data/keywords_1.txt
+      file_sep: "\n"
+      replace_to: x
+    intercept:
+      enabled: false
+      keywords: ""
+
+  assistant:
     enabled: false
+    name: "清羽酱"
+    email: "ai-assistant@example.com"
+    link: ""
     api_type: responses
     base_url: "https://api.openai.com/v1"
     api_key: ""
     model: ""
-    output_format: json_schema
-    max_tokens: 256
+    max_tokens: 512
+    max_reply_chars: 300
+    max_context_comments: 12
+    content_selector: ""
+    exclude_selectors: []
+    daily_limit: 40
+    user_hourly_limit: 5
+    rate_limit_message: "当前小助手累啦，晚点再来看看吧~"
+    max_page_chars: 12000
+    timeout_seconds: 30
+    reply_to_pending: false
     disable_thinking: true
     prompt: |-
-      You are a comment moderation classifier. Classify the supplied nickname and comment as sensitive or non-sensitive only.
-  keywords:
-    enabled: false
-    pending: false
-    files:
-      - ./data/keywords_1.txt
-    file_sep: "\n"
-    replace_to: x
-  intercept:
-    enabled: false
-    keywords: ""
-captcha:
-  enabled: true
-  always: false
-  captcha_type: image
-  action_limit: 3
-  action_reset: 60
-  turnstile:
-    site_key: ""
-    secret_key: ""
-  recaptcha:
-    site_key: ""
-    secret_key: ""
-  hcaptcha:
-    site_key: ""
-    secret_key: ""
-  geetest:
-    captcha_id: ""
-    captcha_key: ""
-  capjs:
-    key_id: ""
-    secret_key: ""
-    api_endpoint: ""
+      You are the Artalk comment assistant named Qingyu-chan. Answer only from the page content, existing comments, and the current comment. Reply naturally and briefly, without discussing your identity or inventing facts. Keep the reply under 300 Chinese characters.
+
 security:
   enabled: false
   action: captcha
@@ -126,94 +221,70 @@ security:
   event_retention_days: 90
   exclude_paths: []
 
-# Console appearance
-console:
-  name: ""
-  icon: ""
-  description: ""
-  css: ""
-  js: ""
+# Notifications
+notify:
+  mail:
+    enabled: false
+    send_type: smtp
+    send_name: "{{reply_nick}}"
+    send_addr: noreply@example.com
+    mail_subject: "[{{site_name}}] You got a reply from @{{reply_nick}}"
+    mail_tpl: default
+    smtp:
+      host: smtp.qq.com
+      port: 587
+      username: example@qq.com
+      password: ""
+    ali_dm:
+      access_key_id: ""
+      access_key_secret: ""
+      account_name: noreply@example.com
+  admin:
+    notify_tpl: default
+    notify_pending: false
+    noise_mode: false
+    email:
+      enabled: true
+      mail_subject: '[{{site_name}}] Post "{{page_title}}" has new a comment'
+      mail_tpl: ""
+    telegram:
+      enabled: false
+      api_token: ""
+      receivers:
+        - 7777777
+    bark:
+      enabled: false
+      server: http://day.app/xxxxxxx/
+    lark:
+      enabled: false
+      webhook_url: ""
+      msg_type: "text"
+    wecom:
+      enabled: false
+      webhook_url: ""
+    webhook:
+      enabled: false
+      url: ""
+    ding_talk:
+      enabled: false
+      token: ""
+      secret: ""
+    slack:
+      enabled: false
+      oauth_token: ""
+      receivers:
+        - "CHANNEL_ID"
+    line:
+      enabled: false
+      channel_secret: ""
+      channel_access_token: ""
+      receivers:
+        - "USER_ID_1"
+        - "GROUP_ID_1"
 
-img_upload:
-  enabled: true
-  path: ./data/artalk-img/
-  max_size: 5
-  public_path: null
-  rate_limit:
-    enabled: true
-    ip_limit: 20
-    window_seconds: 3600
-  lsky:
-    enabled: false
-    base_url: ""
-    token: ""
-    permission: public
-    strategy_id: 0
-    album_id: 0
-    del_local: true
-  upgit:
-    enabled: false
-    exec: upgit -c UPGIT_CONF_FILE_PATH -t /artalk-img
-    del_local: true
-email:
-  enabled: false
-  send_type: smtp
-  send_name: "{{reply_nick}}"
-  send_addr: noreply@example.com
-  mail_subject: "[{{site_name}}] You got a reply from @{{reply_nick}}"
-  mail_tpl: default
-  smtp:
-    host: smtp.qq.com
-    port: 587
-    username: example@qq.com
-    password: ""
-  ali_dm:
-    access_key_id: ""
-    access_key_secret: ""
-    account_name: noreply@example.com
-admin_notify:
-  notify_tpl: default
-  notify_pending: false
-  noise_mode: false
-  email:
-    enabled: true
-    mail_subject: '[{{site_name}}] Post "{{page_title}}" has new a comment'
-    mail_tpl: ""
-  telegram:
-    enabled: false
-    api_token: ""
-    receivers:
-      - 7777777
-  bark:
-    enabled: false
-    server: http://day.app/xxxxxxx/
-  lark:
-    enabled: false
-    webhook_url: ""
-    msg_type: "text"
-  wecom:
-    enabled: false
-    webhook_url: ""
-  webhook:
-    enabled: false
-    url: ""
-  ding_talk:
-    enabled: false
-    token: ""
-    secret: ""
-  slack:
-    enabled: false
-    oauth_token: ""
-    receivers:
-      - "CHANNEL_ID"
-  line:
-    enabled: false
-    channel_secret: ""
-    channel_access_token: ""
-    receivers:
-      - "USER_ID_1"
-      - "GROUP_ID_1"
+# Sign-in & accounts
 auth:
+  login_timeout: 259200
   enabled: false
   anonymous: false
   callback: "http://localhost:23366/api/v2/auth/{provider}/callback"
@@ -309,57 +380,3 @@ auth:
   sso:
     enabled: false
     issuer: ""
-frontend:
-  placeholder: ""
-  noComment: ""
-  sendBtn: ""
-  editorTravel: true
-  emoticons: https://cdn.jsdelivr.net/gh/ArtalkJS/Emoticons/grps/default.json
-  vote: true
-  voteDown: false
-  uaBadge: false
-  listSort: true
-  preview: true
-  flatMode: auto
-  darkMode: inherit
-  nestMax: 2
-  nestSort: DATE_ASC
-  gravatar:
-    mirror: https://www.gravatar.com/avatar/
-    params: sha256=1&d=mp&s=240
-  pagination:
-    pageSize: 20
-    readMore: true
-    autoLoad: true
-  heightLimit:
-    content: 300
-    children: 400
-    scrollable: false
-  imgLazyLoad: false
-  reqTimeout: 15000
-  versionCheck: true
-  pluginURLs: []
-
-ai_assistant:
-  enabled: false
-  name: "清羽酱"
-  email: "ai-assistant@example.com"
-  link: ""
-  api_type: responses
-  base_url: "https://api.openai.com/v1"
-  api_key: ""
-  model: ""
-  max_tokens: 512
-  max_reply_chars: 300
-  max_context_comments: 12
-  content_selector: ""
-  exclude_selectors: []
-  daily_limit: 40
-  user_hourly_limit: 5
-  rate_limit_message: "当前小助手累啦，晚点再来看看吧~"
-  max_page_chars: 12000
-  timeout_seconds: 30
-  reply_to_pending: false
-  disable_thinking: true
-  prompt: |-
-    You are the Artalk comment assistant named Qingyu-chan. Answer only from the page content, existing comments, and the current comment. Reply naturally and briefly, without discussing your identity or inventing facts. Keep the reply under 300 Chinese characters.

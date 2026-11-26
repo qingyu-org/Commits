@@ -6,43 +6,44 @@ Additionally, you can integrate various verification service providers to gain d
 
 Currently, Artalk supports: Turnstile, reCAPTCHA, hCaptcha, Geetest, and Cap.
 
-You can modify these settings in the [Dashboard](../frontend/sidebar.md#Settings) or via the [configuration file](./config.md#captcha) or [environment variables](../env.md#captcha).
+You can modify these settings in the [Dashboard](../frontend/sidebar.md#Settings) or via the [configuration file](./config.md) or [environment variables](../env.md#captcha).
 
 ## Configuration File
 
-The full `captcha` configuration is as follows:
+The full `site.captcha` configuration is as follows:
 
 ```yaml
-# Captcha
-captcha:
-  enabled: true # Master switch
-  always: false # Always require captcha
-  captcha_type: image # Type of captcha
-  action_limit: 3 # Number of actions required to activate captcha
-  action_reset: 60 # Timeout to reset action counter (unit: s, set to -1 to never reset)
-  # Turnstile
-  # (https://www.cloudflare.com/products/turnstile/)
-  turnstile:
-    site_key: ''
-    secret_key: ''
-  # reCAPTCHA
-  # (https://www.google.com/recaptcha/about/)
-  recaptcha:
-    site_key: ''
-    secret_key: ''
-  # hCaptcha (https://www.hcaptcha.com/)
-  hcaptcha:
-    site_key: ''
-    secret_key: ''
-  # Geetest (https://www.geetest.com)
-  geetest:
-    captcha_id: ''
-    captcha_key: ''
-  # Cap (https://capjs.js.org/)
-  capjs:
-    key_id: ''
-    secret_key: ''
-    api_endpoint: ''
+site:
+  # Captcha
+  captcha:
+    enabled: true # Master switch
+    always: false # Always require captcha
+    captcha_type: image # Type of captcha
+    action_limit: 3 # Number of actions required to activate captcha
+    action_reset: 60 # Timeout to reset action counter (unit: s, set to -1 to never reset)
+    # Turnstile
+    # (https://www.cloudflare.com/products/turnstile/)
+    turnstile:
+      site_key: ''
+      secret_key: ''
+    # reCAPTCHA
+    # (https://www.google.com/recaptcha/about/)
+    recaptcha:
+      site_key: ''
+      secret_key: ''
+    # hCaptcha (https://www.hcaptcha.com/)
+    hcaptcha:
+      site_key: ''
+      secret_key: ''
+    # Geetest (https://www.geetest.com)
+    geetest:
+      captcha_id: ''
+      captcha_key: ''
+    # Cap (https://capjs.js.org/)
+    capjs:
+      key_id: ''
+      secret_key: ''
+      api_endpoint: ''
 ```
 
 - **always**: When set to `true`, captcha is always required.
@@ -59,9 +60,10 @@ Note: When `always` is enabled, `action_limit` and `action_reset` configurations
 Within a 60-second time frame, if the number of actions exceeds 3, captcha will be required:
 
 ```yaml
-captcha:
-  action_limit: 3
-  action_reset: 60
+site:
+  captcha:
+    action_limit: 3
+    action_reset: 60
 ```
 
 The counter will automatically reset after 60 seconds, allowing for 3 more actions without requiring a captcha.
@@ -71,9 +73,10 @@ The counter will automatically reset after 60 seconds, allowing for 3 more actio
 Regardless of the time frame, if the number of actions from an IP address exceeds 5, captcha will be required:
 
 ```yaml
-captcha:
-  action_limit: 5
-  action_reset: -1
+site:
+  captcha:
+    action_limit: 5
+    action_reset: -1
 ```
 
 ### Example 3
@@ -81,8 +84,9 @@ captcha:
 Always require captcha, regardless of the number of actions:
 
 ```yaml
-captcha:
-  always: true
+site:
+  captcha:
+    always: true
 ```
 
 ## Definition of Actions
@@ -102,12 +106,13 @@ Illustrations:
 Corresponding configuration file:
 
 ```yaml
-captcha:
-  # Omit other configurations...
-  captcha_type: turnstile
-  turnstile:
-    site_key: ''
-    secret_key: ''
+site:
+  captcha:
+    # Omit other configurations...
+    captcha_type: turnstile
+    turnstile:
+      site_key: ''
+      secret_key: ''
 ```
 
 ## reCAPTCHA
@@ -117,12 +122,13 @@ captcha:
 Corresponding configuration file:
 
 ```yaml
-captcha:
-  # Omit other configurations...
-  captcha_type: recaptcha
-  recaptcha:
-    site_key: ''
-    secret_key: ''
+site:
+  captcha:
+    # Omit other configurations...
+    captcha_type: recaptcha
+    recaptcha:
+      site_key: ''
+      secret_key: ''
 ```
 
 Note: Accessing Google APIs from within China may require configuring a system proxy.
@@ -136,12 +142,13 @@ Google provides test keys for reCAPTCHA: [see here](https://developers.google.co
 Corresponding configuration file:
 
 ```yaml
-captcha:
-  # Omit other configurations...
-  captcha_type: hcaptcha
-  hcaptcha:
-    site_key: ''
-    secret_key: ''
+site:
+  captcha:
+    # Omit other configurations...
+    captcha_type: hcaptcha
+    hcaptcha:
+      site_key: ''
+      secret_key: ''
 ```
 
 hCaptcha provides test keys: [see here](https://docs.hcaptcha.com/#integration-testing-test-keys).
@@ -155,12 +162,13 @@ First, register an account on the Geetest website to obtain the `captcha_id` and
 Corresponding configuration file:
 
 ```yaml
-captcha:
-  # Omit other configurations...
-  captcha_type: geetest
-  geetest:
-    captcha_id: ''
-    captcha_key: ''
+site:
+  captcha:
+    # Omit other configurations...
+    captcha_type: geetest
+    geetest:
+      captcha_id: ''
+      captcha_key: ''
 ```
 
 ## Cap
@@ -170,12 +178,13 @@ captcha:
 Deploy Cap Standalone with Redis or Valkey. Set `ENABLE_ASSETS_SERVER=true` so Cap serves the widget and WebAssembly files. Create a site key in the Cap dashboard, then set:
 
 ```yaml
-captcha:
-  captcha_type: capjs
-  capjs:
-    key_id: 'YOUR_SITE_KEY_ID'
-    secret_key: 'YOUR_SITE_SECRET'
-    api_endpoint: 'https://cap.example.com'
+site:
+  captcha:
+    captcha_type: capjs
+    capjs:
+      key_id: 'YOUR_SITE_KEY_ID'
+      secret_key: 'YOUR_SITE_SECRET'
+      api_endpoint: 'https://cap.example.com'
 ```
 
 Use the Cap server URL for `api_endpoint`, without the site key or `/siteverify` path. Both the browser and Artalk must reach this URL. Use HTTPS when Artalk uses HTTPS. Keep the secret key on the server. If you restrict origins in Cap, allow the Artalk server origin that hosts the verification frame.

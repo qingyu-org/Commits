@@ -33,6 +33,13 @@ export const fr: MessageSchema = {
   settingSaveFailed: 'Échec de la sauvegarde des paramètres',
   settingNotice:
     'Remarque : certains paramètres peuvent nécessiter un redémarrage manuel pour prendre effet',
+  settingsGroupSite: 'Site et interface',
+  settingsGroupContent: 'Contenu et modération',
+  settingsGroupNotify: 'Notifications',
+  settingsGroupAuth: 'Connexion et comptes',
+  settingsGroupStorage: 'Données et cache',
+  settingsGroupRuntime: 'Environnement',
+  settingsGroupOther: 'Autre',
   apply: 'Appliquer',
   updateComplete: 'Mise à jour terminée',
   updateReady: 'Prêt à mettre à jour...',

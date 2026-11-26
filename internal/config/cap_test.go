@@ -25,7 +25,7 @@ func TestCapConfiguration(t *testing.T) {
 	for _, field := range []string{"key_id", "secret_key", "api_endpoint"} {
 		found := false
 		for _, option := range OptionsMetaCache {
-			if option.Path == "captcha.capjs."+field {
+			if option.Path == "site.captcha.capjs."+field {
 				require.True(t, option.AllowsSet)
 				found = true
 				break

@@ -11,7 +11,7 @@ import (
 )
 
 func Test_GetEnvPathMapByModel(t *testing.T) {
-	m := meta.GetEnvPathMapByModel(config.Config{})
+	m := meta.GetEnvPathMapByModel(config.FileConfig{})
 
 	// print the mapping with pretty format
 	for k, v := range m {
@@ -63,7 +63,7 @@ func Test_GetEnvPathMap(t *testing.T) {
 	app, _ := test.NewTestApp()
 	defer app.Cleanup()
 
-	m := meta.GetEnvPathMap(config.Config{}, config.Template("zh-CN"))
+	m := meta.GetEnvPathMap(config.FileConfig{}, config.Template("zh-CN"))
 
 	for k, v := range m {
 		fmt.Printf("%s: %s\n", k, v)

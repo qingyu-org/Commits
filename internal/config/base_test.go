@@ -42,7 +42,6 @@ func TestAIDisableThinkingDefault(t *testing.T) {
 				AI: AIAntispamConf{Enabled: true},
 			},
 		}
-		conf.historyPatch()
 		conf.normalPatch()
 
 		require.NotNil(t, conf.Moderator.AI.DisableThinking)
@@ -59,7 +58,6 @@ func TestAIDisableThinkingDefault(t *testing.T) {
 				},
 			},
 		}
-		conf.historyPatch()
 		conf.normalPatch()
 
 		require.NotNil(t, conf.Moderator.AI.DisableThinking)
@@ -69,7 +67,6 @@ func TestAIDisableThinkingDefault(t *testing.T) {
 
 func TestAIAssistantDefaults(t *testing.T) {
 	conf := &Config{}
-	conf.historyPatch()
 	conf.normalPatch()
 
 	assert.Equal(t, "\u6e05\u7fbd\u9171", conf.AIAssistant.Name)

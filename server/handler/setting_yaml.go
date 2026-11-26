@@ -190,7 +190,11 @@ func yamlAppKeyValue(src []byte) string {
 	if err := yaml.Unmarshal(src, &doc); err != nil {
 		return ""
 	}
-	node := yamlMappingValue(yamlDocumentRoot(&doc), "app_key")
+	server := yamlMappingValue(yamlDocumentRoot(&doc), "server")
+	if server == nil {
+		return ""
+	}
+	node := yamlMappingValue(server, "app_key")
 	if node == nil {
 		return ""
 	}

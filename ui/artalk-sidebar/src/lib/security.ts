@@ -52,6 +52,7 @@ export interface SecurityRuntime {
 
 export interface SecurityConfigPayload {
   security: SecurityConfig
+  // Captcha is site configuration; the 站点配置 page edits it through this endpoint.
   captcha: CaptchaConfig
   runtime: SecurityRuntime
 }

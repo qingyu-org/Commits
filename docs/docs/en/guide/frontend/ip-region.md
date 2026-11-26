@@ -14,9 +14,9 @@ The standard edition of [metowolf/qqwry.ipdb](https://github.com/metowolf/qqwry.
 
 - [Download standard edition](https://cdn.jsdelivr.net/npm/qqwry.ipdb/qqwry.ipdb) / [Alternative download](https://unpkg.com/qqwry.ipdb/qqwry.ipdb)
 
-Save the file as `./data/qqwry.ipdb` and set `ip_region.db_path` to that path. Keep the `.ipdb` extension: Artalk uses it to select the IPDB reader without an additional database type setting. Do not use the raw edition, `qqwry.raw.ipdb`, which lacks the separate, complete province and city fields required for precision settings.
+Save the file as `./data/qqwry.ipdb` and set `site.ip_region.db_path` to that path. Keep the `.ipdb` extension: Artalk uses it to select the IPDB reader without an additional database type setting. Do not use the raw edition, `qqwry.raw.ipdb`, which lacks the separate, complete province and city fields required for precision settings.
 
-The IPDB reader loads the entire file into memory on the first query and reuses it for subsequent queries, regardless of the `cache.enabled` setting. Restart Artalk after replacing an IPDB file to load the new data.
+The IPDB reader loads the entire file into memory on the first query and reuses it for subsequent queries, regardless of the `storage.cache.enabled` setting. Restart Artalk after replacing an IPDB file to load the new data.
 
 ### ip2region (`.xdb`)
 
@@ -41,14 +41,15 @@ When province data is missing, `province` precision falls back to the country or
 Configuration file:
 
 ```yaml
-# IP Region
-ip_region:
-  # Enable IP region display
-  enabled: false
-  # Data file path (.xdb or standard .ipdb)
-  db_path: ./data/qqwry.ipdb
-  # Display precision ["province", "city", "country"]
-  precision: province
+site:
+  # IP Region
+  ip_region:
+    # Enable IP region display
+    enabled: false
+    # Data file path (.xdb or standard .ipdb)
+    db_path: ./data/qqwry.ipdb
+    # Display precision ["province", "city", "country"]
+    precision: province
 ```
 
 ## Obtaining the Correct IP Address

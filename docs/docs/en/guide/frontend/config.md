@@ -2,7 +2,7 @@
 
 UI configuration also known as Client (Frontend) configuration, is the configuration of the Artalk interface.
 
-You can modify the UI configuration in the "[Dashboard](./sidebar.md#dashboard)" without changing the frontend code. Additionally, [Configuration files](../backend/config.md#frontend-configuration-frontend) and [Environment variables](../env.md#ui-settings) are also supported.
+You can modify the UI configuration in the "[Dashboard](./sidebar.md#dashboard)" without changing the frontend code. Additionally, [Configuration files](../backend/config.md) and [Environment variables](../env.md#ui-settings) are also supported.
 
 The priority of UI configuration is as follows:
 

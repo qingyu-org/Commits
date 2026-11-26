@@ -33,6 +33,13 @@ export const ru: MessageSchema = {
   settingSaveFailed: 'Ошибка сохранения настроек',
   settingNotice:
     'Примечание: некоторые настройки могут потребовать ручной перезагрузки для вступления в силу',
+  settingsGroupSite: 'Сайт и интерфейс',
+  settingsGroupContent: 'Контент и модерация',
+  settingsGroupNotify: 'Уведомления',
+  settingsGroupAuth: 'Вход и аккаунты',
+  settingsGroupStorage: 'Данные и кеш',
+  settingsGroupRuntime: 'Окружение',
+  settingsGroupOther: 'Прочее',
   apply: 'Применить',
   updateComplete: 'Обновление завершено',
   updateReady: 'Готово к обновлению...',

@@ -29,17 +29,18 @@ You can set up multiple administrator accounts. When the input field matches an 
 (Optional) Add administrators via the configuration file:
 
 ```yaml
-admin_users:
-  - name: admin
-    email: admin@example.com
-    password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
-    badge_name: Administrator
-    badge_color: '#0083FF'
-  - name: admin2
-    email: admin2@example.com
-    password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
-    badge_name: Junior Admin
-    badge_color: '#0083FF'
+auth:
+  admin_users:
+    - name: admin
+      email: admin@example.com
+      password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
+      badge_name: Administrator
+      badge_color: '#0083FF'
+    - name: admin2
+      email: admin2@example.com
+      password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
+      badge_name: Junior Admin
+      badge_color: '#0083FF'
 ```
 
 Explanation of each configuration item:
@@ -80,7 +81,8 @@ This is useful if you have multiple email addresses configured but do not want c
   Note: Even if email notifications are disabled, the administrator will still receive @AT replies from others. The system will not send email notifications when the user comments on a page (creates a root comment).
 
 ```yaml
-admin_users:
-  - name: admin
-    receive_email: false # ← Forcefully disable email notifications
+auth:
+  admin_users:
+    - name: admin
+      receive_email: false # ← Forcefully disable email notifications
 ```

@@ -40,18 +40,18 @@ func TestAIAssistantMetadata(t *testing.T) {
 
 	metas := make(map[string]meta.OptionsMeta)
 	for _, item := range result {
-		if strings.HasPrefix(item.Path, "ai_assistant.") {
+		if strings.HasPrefix(item.Path, "content.assistant.") {
 			metas[item.Path] = item
 		}
 	}
 
-	if got := metas["ai_assistant.api_type"]; got.Title != "API 类型" {
+	if got := metas["content.assistant.api_type"]; got.Title != "API 类型" {
 		t.Fatalf("unexpected API type title: %q", got.Title)
 	}
-	if got := metas["ai_assistant.api_type"]; !reflect.DeepEqual(got.Options, []string{"responses", "chat_completions", "anthropic_messages"}) {
+	if got := metas["content.assistant.api_type"]; !reflect.DeepEqual(got.Options, []string{"responses", "chat_completions", "anthropic_messages"}) {
 		t.Fatalf("unexpected API type options: %#v", got.Options)
 	}
-	if got := metas["ai_assistant.prompt"]; got.Title != "提示词" || got.Desc != "自定义助手行为" {
+	if got := metas["content.assistant.prompt"]; got.Title != "提示词" || got.Desc != "自定义助手行为" {
 		t.Fatalf("unexpected prompt metadata: %#v", got)
 	}
 }

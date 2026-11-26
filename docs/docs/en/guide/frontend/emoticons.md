@@ -1,12 +1,13 @@
 # Emoticons
 
-You can modify this configuration in the settings interface of the [Dashboard](./sidebar.md#设置), or through [configuration files](../backend/config.md#界面配置-frontend) and [environment variables](../env.md#界面配置).
+You can modify this configuration in the settings interface of the [Dashboard](./sidebar.md#设置), or through [configuration files](../backend/config.md) and [environment variables](../env.md#界面配置).
 
-In the configuration file, you can fill in the URL of the emoticon list under `frontend.emoticons`:
+In the configuration file, you can fill in the URL of the emoticon list under `site.frontend.emoticons`:
 
 ```yaml
-frontend:
-  emoticons: https://raw.githubusercontent.com/ArtalkJS/Emoticons/master/grps/default.json
+site:
+  frontend:
+    emoticons: https://raw.githubusercontent.com/ArtalkJS/Emoticons/master/grps/default.json
 ```
 
 ## Emoticon Presets
@@ -22,9 +23,10 @@ The Artalk community offers many emoticon presets. You can choose a few favorite
 Artalk's emoticon feature draws inspiration from its excellent design and natively supports and is compatible with OwO format emoticon data files, as shown below:
 
 ```yaml
-frontend:
-  emoticons: https://raw.githubusercontent.com/DIYgod/OwO/master/demo/OwO.json
-  # Directly use OwO format emoticons ↑↑
+site:
+  frontend:
+    emoticons: https://raw.githubusercontent.com/DIYgod/OwO/master/demo/OwO.json
+    # Directly use OwO format emoticons ↑↑
 ```
 
 The community also has many OwO format emoticon resources that can be used directly, for example: [@2X-ercha/Twikoo-Magic](https://github.com/2X-ercha/Twikoo-Magic).

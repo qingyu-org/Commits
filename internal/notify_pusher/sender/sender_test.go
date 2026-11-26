@@ -69,7 +69,7 @@ func TestBarkNotificationEscapesPathSegments(t *testing.T) {
 	t.Cleanup(server.Close)
 	SendBark(server.URL+"/fixture/", "", "A / B?")
 	require.Len(t, paths, 1)
-	require.Equal(t, "/fixture/Artalk/A+%2F+B%3F", <-paths)
+	require.Equal(t, "/fixture/%E6%B8%85%E7%BE%BD%E8%AF%84%E8%AE%BA/A+%2F+B%3F", <-paths)
 }
 
 func TestNotificationProviderFailures(t *testing.T) {

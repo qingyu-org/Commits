@@ -4,6 +4,9 @@ package config
 //
 // 频率限制、自动封禁、IP 黑名单/白名单。所有配额为 `0` 时表示不限制，
 // 因此 `security.enabled: true` 但未填写任何配额时不会拦截任何请求。
+//
+// 验证码本身属于站点配置（CaptchaConf），由管理端「站点配置」维护；
+// 这里的 Action 只决定超限后是否要求客户端完成验证码。
 type SecurityConf struct {
 	Enabled bool `koanf:"enabled" json:"enabled"` // 安全防护总开关
 

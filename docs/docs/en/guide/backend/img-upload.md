@@ -2,24 +2,25 @@
 
 Artalk provides an image upload feature with options to limit image size, upload frequency, and more. You can also integrate with UpGit to upload images to image hosting services.
 
-You can modify this configuration in the settings interface of the [Dashboard](../frontend/sidebar.md#settings), or configure it through [configuration files](./config.md#image-upload-img_upload) or [environment variables](../env.md#image-upload).
+You can modify this configuration in the settings interface of the [Dashboard](../frontend/sidebar.md#settings), or configure it through [configuration files](./config.md) or [environment variables](../env.md#image-upload).
 
 ## Configuration File
 
-The complete `img_upload` configuration is as follows:
+The complete `site.img_upload` configuration is as follows:
 
 ```yaml
-# Image Upload
-img_upload:
-  enabled: true # Master Switch
-  path: ./data/artalk-img/ # Image storage path
-  max_size: 5 # Image size limit (Unit: MB)
-  public_path: null # Specify the base URL for image links (default is "/static/images/")
-  # Use UpGit to upload images to GitHub or image hosting services
-  upgit:
-    enabled: false # Enable UpGit
-    exec: upgit -c <upgit configuration file path> -t /artalk-img
-    del_local: true # Delete local images after uploading
+site:
+  # Image Upload
+  img_upload:
+    enabled: true # Master Switch
+    path: ./data/artalk-img/ # Image storage path
+    max_size: 5 # Image size limit (Unit: MB)
+    public_path: null # Specify the base URL for image links (default is "/static/images/")
+    # Use UpGit to upload images to GitHub or image hosting services
+    upgit:
+      enabled: false # Enable UpGit
+      exec: upgit -c <upgit configuration file path> -t /artalk-img
+      del_local: true # Delete local images after uploading
 ```
 
 ## Using UpGit to Upload to Image Hosting Services
@@ -36,7 +37,7 @@ export PATH=$PATH:/path/to/upgit
 
 (Or move it directly to `/usr/bin`)
 
-Finally, fill in the UpGit startup parameters in Artalk's `img_upload.upgit` field:
+Finally, fill in the UpGit startup parameters in Artalk's `site.img_upload.upgit` field:
 
 ```yaml
 upgit:
@@ -65,7 +66,7 @@ Refer to: [Backend · Captcha](./captcha.md)
 
 ## Path
 
-`img_upload.path` is the "local storage directory" path for uploaded image files. This directory will be mapped by Artalk to be accessible at:
+`site.img_upload.path` is the "local storage directory" path for uploaded image files. This directory will be mapped by Artalk to be accessible at:
 
 ```
 http://<backend address>/static/images/

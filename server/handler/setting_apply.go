@@ -36,6 +36,12 @@ func SettingApply(app *core.App, router fiber.Router) {
 
 		configFile := app.Conf().GetCfgFileLoaded()
 		data := []byte(p.Yaml)
+		// API 客户端也可能提交旧版扁平布局，先统一成规范布局再写入，
+		// 保证落盘文件与设置页展示的结构一致。
+		data, _, err := config.MigrateYAMLBytes(data)
+		if err != nil {
+			return common.RespError(c, 500, "Config migrate err: "+err.Error())
+		}
 		conf, err := config.NewFromYAML(configFile, data)
 		if err != nil {
 			return common.RespError(c, 500, "Config instance err: "+err.Error())

@@ -42,6 +42,8 @@ Artalk 拥有站内消息功能，在接收邮件通知的同时，也能在侧�
 
 登录管理员账户进入“控制中心”的设置界面，可修改 [配置](../backend/config.md) 和 [界面](./config.md)，无需编辑复杂的配置文件。
 
+设置页按「站点与界面 / 内容与审核 / 通知 / 登录与账号 / 数据与缓存 / 运行环境 / 其他」分组展示配置项，`artalk.yml` 也使用同一套分组布局。旧版 Artalk 的扁平配置会在启动时自动迁移并备份为 `artalk.yml.bak-<时间戳>`，旧环境变量名继续可用；上游将来新增的顶层段如果还没有归入分组，会自动出现在「其他」中，不会从页面上消失。安全防护、验证码和站点外观分别有独立页面，因此不在「系统设置」里重复出现。
+
 <img src="/images/sidebar/settings.png" width="700">
 
 ## 控制台的两个视图（本仓库新增）
@@ -74,33 +76,34 @@ Artalk 拥有站内消息功能，在接收邮件通知的同时，也能在侧�
 
 控制台本身也适配键盘与触屏：所有弹窗、抽屉、下拉菜单都来自组件库，焦点顺序与遮罩行为与系统一致。
 
-## 站点配置：名称、图标、介绍与自定义代码（本仓库新增）
+## 站点配置：名称、图标、介绍、验证码与自定义代码（本仓库新增）
 
-管理员在「站点配置」页面可以改名控制台、换图标、写一句介绍，并注入自定义样式和脚本；保存后立即生效，无需重启服务。内容保存在配置文件的 `console` 段（这一段只在「站点配置」页面出现，「系统设置」里不再重复列出）：
+管理员在「站点配置」页面可以改名控制台、换图标、写一句介绍、配置验证码，并注入自定义样式和脚本；保存后立即生效，无需重启服务。站点信息与自定义代码保存在配置文件的 `site.console` 段（这一段只在「站点配置」页面出现，「系统设置」里不再重复列出）：
 
 ```yaml
-console:
-  name: Artalk # 名称，留空则用默认值，显示在侧栏、页面标题和登录页
-  icon: '' # 图标，http(s) 链接或站内路径，留空则用名称首字母
-  description: '' # 一两句话介绍，显示在登录页，留空则用内置文案
-  css: '' # 追加到控制台的样式表
-  js: '' # 在控制台执行的脚本（请只填入自己信任的代码）
+site:
+  console:
+    name: '' # 名称，留空则用默认值，显示在侧栏、页面标题和登录页
+    icon: '' # 图标，http(s) 链接或站内路径，留空则用名称首字母
+    description: '' # 一两句话介绍，显示在登录页，留空则用内置文案
+    css: '' # 追加到控制台的样式表
+    js: '' # 在控制台执行的脚本（请只填入自己信任的代码）
 ```
 
 - 名称、图标与介绍会同步到侧栏、窄屏顶栏、浏览器标题和登录页，留空即回到内置外观；
-- `console.css` 以 `<style id="artk-custom-css">` 注入 `<head>`，覆盖主题变量即可整体换色，例如 `:root { --accent: oklch(0.62 0.2 20); --control-radius: 4px; }`；
-- `console.js` 以 `<script id="artk-custom-js">` 每次加载重新执行；
+- 验证码部分读写配置文件的 `site.captcha` 段（启用开关、类型、操作计数与各服务商密钥），保存走 `PUT /api/v2/security/config`，只补丁 `site.captcha` 字段，不重启服务；
+- `site.console.css` 以 `<style id="artk-custom-css">` 注入 `<head>`，覆盖主题变量即可整体换色，例如 `:root { --accent: oklch(0.62 0.2 20); --control-radius: 4px; }`；
+- `site.console.js` 以 `<script id="artk-custom-js">` 每次加载重新执行；
 - 单段上限 256 KB，只作用于本控制台，不影响前台评论组件；
-- 也可以直接编辑配置文件，或使用环境变量 `ATK_CONSOLE_NAME` / `ATK_CONSOLE_ICON` / `ATK_CONSOLE_DESCRIPTION` / `ATK_CONSOLE_CSS` / `ATK_CONSOLE_JS`（由环境变量接管时代码只读）；
+- 也可以直接编辑配置文件，或使用环境变量 `ATK_SITE_CONSOLE_NAME` / `ATK_SITE_CONSOLE_ICON` / `ATK_SITE_CONSOLE_DESCRIPTION` / `ATK_SITE_CONSOLE_CSS` / `ATK_SITE_CONSOLE_JS`（旧名 `ATK_CONSOLE_*` 仍可用；由环境变量接管时代码只读）；
 - 接口：`GET /api/v2/sidebar/console`（公开，前端启动时读取），`PUT /api/v2/sidebar/console`（仅管理员）。
 
-## 安全防护：限频、封禁与验证码（本仓库新增）
+## 安全防护：限频、封禁与攻击记录（本仓库新增）
 
-「安全防护」页面接管了配置文件里的 `security` 与 `captcha` 两段，分成六个页签：
+「安全防护」页面接管了配置文件里的 `security` 段，分成五个页签：
 
 - **基础防护**：总开关、超限处理方式（要求验证码 / 直接拒绝 / 封禁 IP）、攻击记录保留天数、不计入限频的路径、黑名单与白名单；
 - **频率限制**：按单 IP 与全站分别设置每分钟、每小时、每天的配额，`0` 表示不限；
-- **验证码**：启用开关、类型，以及各服务商的密钥（`turnstile` / `recaptcha` / `hcaptcha` 填 Site key + Secret key，`geetest` 填 Captcha ID + Key，`capjs` 填 Key ID / Secret / Endpoint）；
 - **IP 封禁名单**、**攻击报表**、**攻击记录**：查看、手动封禁与解封、按类型与日期统计、逐条清理。
 
-这两段配置只在这个页面出现，「系统设置」里不再重复列出，避免同一份配置在两处各改一半。保存时通过 `PUT /api/v2/security/config` 写回配置文件（保留注释与缩进）并立即生效，字段含义见 [安全防护](/guide/backend/security)。
+验证码本身属于站点配置：启用开关、类型与各服务商密钥在「站点配置 → 验证码」中维护；安全防护只决定超限后是否要求验证码。两处配置互不重复，「系统设置」里也不再列出 `security` 与 `captcha`。安全防护保存时通过 `PUT /api/v2/security/config` 写回配置文件（保留注释与缩进）并立即生效，字段含义见 [安全防护](/guide/backend/security)。

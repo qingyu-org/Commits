@@ -21,7 +21,7 @@ const envName = (path: string) => `ATK_${path.replace(/\./g, '_').toUpperCase()}
  * becomes a control chosen by its type, so a new config field needs no UI code.
  */
 export function OptionItem({ node }: { node: OptionNode }) {
-  const isThinkingMode = node.path === 'moderator.ai.disable_thinking'
+  const isThinkingMode = node.path === 'content.moderation.ai.disable_thinking'
   const isSensitive = isSensitiveConfigPath(node.path)
   const isSeparator = node.path === KEYWORD_FILE_SEPARATOR_PATH
 
@@ -215,10 +215,18 @@ function OptionArray({ node, disabled }: { node: OptionNode; disabled: boolean }
   )
 }
 
+// admin_users 是对象数组，通用编辑器无法安全地增删；站点配置与验证码
+// 由「站点配置」页面单独维护，这里不重复展示。
+const isHiddenNode = (node: OptionNode) =>
+  node.name === 'admin_users' || node.path === 'site.console' || node.path === 'site.captcha'
+
 export function OptionGroup({ node, depth = 0 }: { node: OptionNode; depth?: number }) {
-  if (node.name === 'admin_users') return null
+  if (isHiddenNode(node)) return null
 
   if (!node.items?.length) return <OptionItem node={node} />
+
+  const visibleItems = node.items.filter((child) => !isHiddenNode(child))
+  if (visibleItems.length === 0) return null
 
   return (
     <section className={cn('space-y-0.5', depth === 0 ? '' : 'border-l border-border pl-3')}>
@@ -236,7 +244,7 @@ export function OptionGroup({ node, depth = 0 }: { node: OptionNode; depth?: num
         </header>
       ) : null}
       <div className="divide-y divide-border/60">
-        {node.items.map((child) =>
+        {visibleItems.map((child) =>
           child.items?.length ? (
             <div key={child.path} className="py-1">
               <OptionGroup node={child} depth={depth + 1} />

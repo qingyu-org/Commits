@@ -15,7 +15,7 @@ export interface OptionNode {
   items?: OptionNode[]
 }
 
-export const KEYWORD_FILE_SEPARATOR_PATH = 'moderator.keywords.file_sep'
+export const KEYWORD_FILE_SEPARATOR_PATH = 'content.moderation.keywords.file_sep'
 
 const optionPresentation: Record<string, Pick<OptionNode, 'control' | 'placeholder'>> = {
   'auth.generic.authorize_url': {
@@ -30,32 +30,32 @@ const optionPresentation: Record<string, Pick<OptionNode, 'control' | 'placehold
     control: 'input',
     placeholder: 'https://provider.example.com/api/user',
   },
-  'moderator.ai.base_url': {
+  'content.moderation.ai.base_url': {
     control: 'input',
     placeholder: 'https://api.openai.com/v1 or https://api.deepseek.com/v1',
   },
-  'moderator.ai.api_key': {
+  'content.moderation.ai.api_key': {
     control: 'input',
     placeholder: 'sk-...',
   },
-  'moderator.ai.model': {
+  'content.moderation.ai.model': {
     control: 'input',
     placeholder: 'e.g. gpt-4.1-mini, deepseek-v4-flash',
   },
-  'moderator.ai.prompt': {
+  'content.moderation.ai.prompt': {
     control: 'textarea',
     placeholder: '默认审核规则已内置；如需覆盖，只写敏感/非敏感判断规则，不需要写 JSON Schema。',
   },
-  'ai_assistant.prompt': {
+  'content.assistant.prompt': {
     control: 'textarea',
     placeholder: '默认提示词已内置；可按需自定义助手的回复风格和行为。',
   },
   // The console's own font-end customization: a snippet, not a one-line value.
-  'custom.css': {
+  'site.console.css': {
     control: 'textarea',
     placeholder: '/* .button { --radius: 4px; } */',
   },
-  'custom.js': {
+  'site.console.js': {
     control: 'textarea',
     placeholder: "// document.title = 'my console'",
   },

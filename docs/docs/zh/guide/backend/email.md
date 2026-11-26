@@ -2,30 +2,31 @@
 
 Artalk 支持通过 SMTP 协议、阿里云邮件推送、调用系统 Sendmail 命令等方式向用户发送邮件通知。
 
-你可以在 [控制中心](../frontend/sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](./config.md#邮件通知-email) 或 [环境变量](../env.md#邮件通知) 进行配置。
+你可以在 [控制中心](../frontend/sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](./config.md) 或 [环境变量](../env.md#邮件通知) 进行配置。
 
 ## 配置文件
 
-完整的 `email` 配置如下：
+完整的 `notify.mail` 配置如下：
 
 ```yaml
-# 邮件通知
-email:
-  enabled: false # 总开关
-  send_type: smtp # 发送方式 [smtp, ali_dm, sendmail]
-  send_name: '{{reply_nick}}' # 发信人昵称
-  send_addr: example@qq.com # 发信人地址
-  mail_subject: '[{{site_name}}] 您收到了来自 @{{reply_nick}} 的回复'
-  mail_tpl: default # 邮件模板文件
-  smtp:
-    host: smtp.qq.com
-    port: 587
-    username: example@qq.com
-    password: ''
-  ali_dm: # https://help.aliyun.com/document_detail/29444.html
-    access_key_id: '' # 阿里云颁发给用户的访问服务所用的密钥 ID
-    access_key_secret: '' # 用于加密的密钥
-    account_name: example@example.com # 管理控制台中配置的发信地址
+notify:
+  # 邮件通知
+  mail:
+    enabled: false # 总开关
+    send_type: smtp # 发送方式 [smtp, ali_dm, sendmail]
+    send_name: '{{reply_nick}}' # 发信人昵称
+    send_addr: example@qq.com # 发信人地址
+    mail_subject: '[{{site_name}}] 您收到了来自 @{{reply_nick}} 的回复'
+    mail_tpl: default # 邮件模板文件
+    smtp:
+      host: smtp.qq.com
+      port: 587
+      username: example@qq.com
+      password: ''
+    ali_dm: # https://help.aliyun.com/document_detail/29444.html
+      access_key_id: '' # 阿里云颁发给用户的访问服务所用的密钥 ID
+      access_key_secret: '' # 用于加密的密钥
+      account_name: example@example.com # 管理控制台中配置的发信地址
 ```
 
 ### 选择发件方式
@@ -33,40 +34,43 @@ email:
 配置项 `enabled` 启用邮件，`send_type` 用于选择发送方式，可选：`smtp`, `ali_dm`, `sendmail`。
 
 ```yaml
-email:
-  enabled: true
-  send_type: smtp # 发送方式
-  # 省略其他配置...
-  smtp:
-    # SMTP 配置...
-  ali_dm:
-    # 阿里云推送配置...
+notify:
+  mail:
+    enabled: true
+    send_type: smtp # 发送方式
+    # 省略其他配置...
+    smtp:
+      # SMTP 配置...
+    ali_dm:
+      # 阿里云推送配置...
 ```
 
 ### SMTP 配置
 
 ```yaml
-# 邮件通知
-email:
-  enabled: true
-  send_type: smtp # 选择 smtp
-  smtp:
-    host: smtp.qq.com
-    port: 587
-    username: example@qq.com
-    password: ''
+notify:
+  # 邮件通知
+  mail:
+    enabled: true
+    send_type: smtp # 选择 smtp
+    smtp:
+      host: smtp.qq.com
+      port: 587
+      username: example@qq.com
+      password: ''
 ```
 
 ### 阿里云推送配置
 
 ```yaml
-email:
-  enabled: true
-  send_type: ali_dm # 选择 ali_dm
-  ali_dm:
-    access_key_id: '' # 阿里云颁发给用户的访问服务所用的密钥 ID
-    access_key_secret: '' # 用于加密的密钥
-    account_name: example@example.com # 管理控制台中配置的发信地址
+notify:
+  mail:
+    enabled: true
+    send_type: ali_dm # 选择 ali_dm
+    ali_dm:
+      access_key_id: '' # 阿里云颁发给用户的访问服务所用的密钥 ID
+      access_key_secret: '' # 用于加密的密钥
+      account_name: example@example.com # 管理控制台中配置的发信地址
 ```
 
 可参考：[阿里云官方文档](https://help.aliyun.com/document_detail/29444.html)
@@ -81,14 +85,17 @@ email:
 
 ### 模板变量
 
-你可以在 `mail_subject` 和 `mail_subject_to_admin` 以及邮件模板文件中使用模板变量：
+你可以在 `notify.mail.mail_subject` 和 `notify.admin.email.mail_subject` 以及邮件模板文件中使用模板变量：
 
 ```yaml
-email:
-  # 省略其他配置...
-  mail_subject: '[{{site_name}}] 您收到了来自 @{{reply_nick}} 的回复'
-  mail_subject_to_admin: '[{{site_name}}] 您的文章 "{{page_title}}" 有新回复'
-  mail_tpl: default # 邮件模板文件
+notify:
+  mail:
+    # 省略其他配置...
+    mail_subject: '[{{site_name}}] 您收到了来自 @{{reply_nick}} 的回复'
+    mail_tpl: default # 邮件模板文件
+  admin:
+    email:
+      mail_subject: '[{{site_name}}] 您的文章 "{{page_title}}" 有新回复'
 ```
 
 变量是 “Mustache” 的语法，`双大括号` + `变量名` 的形式即可输出一个变量：
@@ -289,9 +296,10 @@ email:
 例如，将 `mail_tpl` 配置为 `"/root/Artalk/data/mail_tpl/your_email_template.html"`
 
 ```yaml
-email:
-  mail_tpl: /root/Artalk/data/mail_tpl/your_email_template.html
-  # 其他配置省略...
+notify:
+  mail:
+    mail_tpl: /root/Artalk/data/mail_tpl/your_email_template.html
+    # 其他配置省略...
 ```
 
 那么，在这个路径应该有一个文件：
@@ -315,11 +323,13 @@ Artalk 内置许多预设的邮件模板，例如 `mail_tpl: "default"` 使用�
 邮件通知目标为管理员和普通用户，你可通过如下配置，为发向管理员的邮件设定不同的标题：
 
 ```yaml
-admin_notify:
-  enabled: true
-  mail_subject: '[{{site_name}}] 您的文章「{{page_title}}」有新回复'
+notify:
+  admin:
+    email:
+      enabled: true
+      mail_subject: '[{{site_name}}] 您的文章「{{page_title}}」有新回复'
 ```
 
-注：旧版 `email.mail_subject_to_admin` 配置项已弃用，请使用以上替代。
+注：旧版 `email.mail_subject_to_admin` 配置项已弃用，请使用 `notify.admin.email.mail_subject`。
 
 不局限于邮件，Artalk 支持多种方式向管理员发送通知，参考：[多元推送](./admin_notify.md#邮件通知)。

@@ -33,7 +33,9 @@ describe('keyword file separator option', () => {
   })
 
   it('preserves a line feed through the YAML read and save flow', () => {
-    const document = YAML.parseDocument('moderator:\n  keywords:\n    file_sep: "\\n"\n')
+    const document = YAML.parseDocument(
+      'content:\n  moderation:\n    keywords:\n      file_sep: "\\n"\n',
+    )
     const path = KEYWORD_FILE_SEPARATOR_PATH.split('.')
     const storedValue = document.getIn(path)
     const inputValue = formatOptionValue(storedValue, separatorNode)
@@ -41,6 +43,6 @@ describe('keyword file separator option', () => {
     document.setIn(path, patchOptionValue(inputValue, separatorNode))
 
     expect(document.getIn(path)).toBe('\n')
-    expect(YAML.parse(document.toString()).moderator.keywords.file_sep).toBe('\n')
+    expect(YAML.parse(document.toString()).content.moderation.keywords.file_sep).toBe('\n')
   })
 })

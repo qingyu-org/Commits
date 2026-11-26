@@ -4,66 +4,67 @@ Artalk supports sending administrator notifications through its multi-channel no
 
 Supported platforms include **Telegram**, **Feishu**, **WeCom (WeChat Work)**, **DingTalk**, **Bark**, **Slack**, and **LINE**, with the ability to enable multiple methods simultaneously.
 
-You can modify these configurations in the settings interface of the [Dashboard](../frontend/sidebar.md#Settings) or via the [configuration file](../backend/config.md#multi-channel-notifications-admin-notify) or [environment variables](../env.md#multi-channel-notifications).
+You can modify these configurations in the settings interface of the [Dashboard](../frontend/sidebar.md#Settings) or via the [configuration file](../backend/config.md) or [environment variables](../env.md#multi-channel-notifications).
 
 ## Configuration File
 
-The complete `admin_notify` configuration is as follows:
+The complete `notify.admin` configuration is as follows:
 
 ::: details Click to reveal
 
 ```yaml
-# Multi-channel Notifications
-admin_notify:
-  # Notification Template
-  notify_tpl: default
-  noise_mode: false
-  # Email notification for administrators
-  email:
-    enabled: true # Disable email notifications for administrators when using other push methods
-    mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
-    mail_tpl: ''
-  # Telegram
-  telegram:
-    enabled: false
-    api_token: ''
-    receivers:
-      - 7777777
-  # Feishu
-  lark:
-    enabled: false
-    webhook_url: ''
-  # WeCom (WeChat Work)
-  wecom:
-    enabled: false
-    webhook_url: ''
-  # DingTalk
-  ding_talk:
-    enabled: false
-    token: ''
-    secret: ''
-  # Bark
-  bark:
-    enabled: false
-    server: http://day.app/xxxxxxx/
-  # Slack
-  slack:
-    enabled: false
-    oauth_token: ''
-    receivers:
-      - CHANNEL_ID
-  # LINE
-  line:
-    enabled: false
-    channel_secret: ''
-    channel_access_token: ''
-    receivers:
-      - USER_ID_1
-      - GROUP_ID_1
-  # WebHook
-  webhook:
-    enabled: false
-    url: ''
+notify:
+  # Multi-channel Notifications
+  admin:
+    # Notification Template
+    notify_tpl: default
+    noise_mode: false
+    # Email notification for administrators
+    email:
+      enabled: true # Disable email notifications for administrators when using other push methods
+      mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
+      mail_tpl: ''
+    # Telegram
+    telegram:
+      enabled: false
+      api_token: ''
+      receivers:
+        - 7777777
+    # Feishu
+    lark:
+      enabled: false
+      webhook_url: ''
+    # WeCom (WeChat Work)
+    wecom:
+      enabled: false
+      webhook_url: ''
+    # DingTalk
+    ding_talk:
+      enabled: false
+      token: ''
+      secret: ''
+    # Bark
+    bark:
+      enabled: false
+      server: http://day.app/xxxxxxx/
+    # Slack
+    slack:
+      enabled: false
+      oauth_token: ''
+      receivers:
+        - CHANNEL_ID
+    # LINE
+    line:
+      enabled: false
+      channel_secret: ''
+      channel_access_token: ''
+      receivers:
+        - USER_ID_1
+        - GROUP_ID_1
+    # WebHook
+    webhook:
+      enabled: false
+      url: ''
 ```
 
 :::
@@ -73,10 +74,12 @@ admin_notify:
 Send message notifications to administrators via email.
 
 ```yaml
-admin_notify:
-  enabled: true # Disable email notifications for administrators when using other push methods
-  mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
-  mail_tpl: ''
+notify:
+  admin:
+    email:
+      enabled: true # Disable email notifications for administrators when using other push methods
+      mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
+      mail_tpl: ''
 ```
 
 You can disable email notifications when using other push methods.
@@ -85,21 +88,22 @@ Before doing this, you need to configure the global email sending functionality:
 
 ### Administrator Email Template
 
-- The `mail_subject` configuration item is the email subject sent to the administrator.
-- The `mail_tpl` configuration item specifies the email template for the administrator (fill in the email template file path).
+- The `notify.admin.email.mail_subject` configuration item is the email subject sent to the administrator.
+- The `notify.admin.email.mail_tpl` configuration item specifies the email template for the administrator (fill in the email template file path).
 
-  (If this item is empty, it will inherit the `email.mail_tpl` configuration item).
+  (If this item is empty, it will inherit the `notify.mail.mail_tpl` configuration item).
 
 ## Telegram
 
 ```yaml
-admin_notify:
-  # Telegram
-  telegram:
-    enabled: true
-    api_token: ''
-    receivers:
-      - 7777777
+notify:
+  admin:
+    # Telegram
+    telegram:
+      enabled: true
+      api_token: ''
+      receivers:
+        - 7777777
 ```
 
 - `api_token`: The API token for the TG Bot.
@@ -132,11 +136,12 @@ export https_proxy=http://127.0.0.1:7890
 ## Feishu
 
 ```yaml
-admin_notify:
-  # Feishu
-  lark:
-    enabled: true
-    webhook_url: ''
+notify:
+  admin:
+    # Feishu
+    lark:
+      enabled: true
+      webhook_url: ''
 ```
 
 - `webhook_url`: The WebHook address obtained when creating the group bot.
@@ -160,11 +165,12 @@ For more details, refer to: [Feishu Help Center Documentation](https://www.feish
 ## WeCom (WeChat Work)
 
 ```yaml
-admin_notify:
-  # WeCom
-  wecom:
-    enabled: true
-    webhook_url: ''
+notify:
+  admin:
+    # WeCom
+    wecom:
+      enabled: true
+      webhook_url: ''
 ```
 
 - `webhook_url`: The WebHook address obtained when creating the group bot.
@@ -190,12 +196,13 @@ and other images are shown as `[图片]`.
 ## DingTalk
 
 ```yaml
-admin_notify:
-  # DingTalk
-  ding_talk:
-    enabled: true
-    token: ''
-    secret: ''
+notify:
+  admin:
+    # DingTalk
+    ding_talk:
+      enabled: true
+      token: ''
+      secret: ''
 ```
 
 Refer to: [DingTalk Open Documentation](https://open.dingtalk.com/document/robots/custom-robot-access)
@@ -203,11 +210,12 @@ Refer to: [DingTalk Open Documentation](https://open.dingtalk.com/document/robot
 ## Bark
 
 ```yaml
-admin_notify:
-  # Bark
-  bark:
-    enabled: true
-    server: http://day.app/xxxxxxx/
+notify:
+  admin:
+    # Bark
+    bark:
+      enabled: true
+      server: http://day.app/xxxxxxx/
 ```
 
 [Bark](https://github.com/Finb/Bark) is an open-source iOS app that [supports self-hosting](https://github.com/Finb/bark-server), allowing you to easily push messages to your iOS device.
@@ -219,37 +227,40 @@ You can search and download it from the App Store and get the `server` configura
 ## Slack
 
 ```yaml
-admin_notify:
-  # Slack
-  slack:
-    enabled: true
-    oauth_token: ''
-    receivers:
-      - CHANNEL_ID
+notify:
+  admin:
+    # Slack
+    slack:
+      enabled: true
+      oauth_token: ''
+      receivers:
+        - CHANNEL_ID
 ```
 
 ## LINE
 
 ```yaml
-admin_notify:
-  # LINE
-  line:
-    enabled: true
-    channel_secret: ''
-    channel_access_token: ''
-    receivers:
-      - USER_ID_1
-      - GROUP_ID_1
+notify:
+  admin:
+    # LINE
+    line:
+      enabled: true
+      channel_secret: ''
+      channel_access_token: ''
+      receivers:
+        - USER_ID_1
+        - GROUP_ID_1
 ```
 
 ## Notification Template
 
 ```yaml
-admin_notify:
-  notify_tpl: default
+notify:
+  admin:
+    notify_tpl: default
 ```
 
-The `admin_notify.notify_tpl` configuration item can be set to a custom notification template file path. The default notification template is:
+The `notify.admin.notify_tpl` configuration item can be set to a custom notification template file path. The default notification template is:
 
 ```
 @{{reply_nick}}:
@@ -264,8 +275,9 @@ The available variables are the same as in the email template, refer to: [Email 
 ## Notify Pending Comments `notify_pending`
 
 ```yaml
-admin_notify:
-  notify_pending: false
+notify:
+  admin:
+    notify_pending: false
 ```
 
 `notify_pending` is turned off by default. When set to `false`, pending comments will not send notifications. You can view all pending comments in the Dashboard.
@@ -273,13 +285,14 @@ admin_notify:
 ## Noise Mode `noise_mode`
 
 ```yaml
-admin_notify:
-  noise_mode: false
+notify:
+  admin:
+    noise_mode: false
 ```
 
 `noise_mode` is turned off by default. When set to `false`, only messages directed to the administrator will send notifications. For example, communication between "User A" and "User B" will not notify the administrator.
 
-Note: When `moderator.pending_default` is set to `true`, noise_mode is always enabled.
+Note: When `content.moderation.pending_default` is set to `true`, noise_mode is always enabled.
 
 ## WebHook Callback
 
@@ -290,10 +303,11 @@ You can write your own server-side code to handle requests from Artalk.
 **Artalk Configuration File**
 
 ```yaml
-admin_notify:
-  webhook:
-    enabled: true
-    url: http://localhost:8080/
+notify:
+  admin:
+    webhook:
+      enabled: true
+      url: http://localhost:8080/
 ```
 
 **Body Data Content**
@@ -302,8 +316,8 @@ admin_notify:
 
 | Key              | Description       | Type   | Remarks                                   |
 | ---------------- | ----------------- | ------ | ----------------------------------------- |
-| `notify_subject` | Notification Title | String | Corresponds to the admin_notify.notify_subject configuration item |
-| `notify_body`    | Notification Content | String | Rendered according to the admin_notify.notify_tpl template |
+| `notify_subject` | Notification Title | String | Corresponds to the notify.admin.notify_subject configuration item |
+| `notify_body`    | Notification Content | String | Rendered according to the notify.admin.notify_tpl template |
 | `comment`        | Comment Content   | Object | New comment data object                   |
 | `parent_comment` | Target of Comment Reply | Object | If it's a root comment, the value is null |
 

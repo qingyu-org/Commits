@@ -12,24 +12,20 @@ import { SectionNav } from '@/components/ui/SectionNav'
 import { errorMessage } from '@/lib/api'
 import { t, type MessageKey } from '@/lib/i18n'
 import {
-  CAPTCHA_TYPES,
   QUOTA_WINDOWS,
   SECURITY_ACTIONS,
   securityApi,
-  type CaptchaConfig,
-  type ProviderKeys,
   type SecurityConfig,
   type SecurityRuntime,
 } from '@/lib/security'
 import { cn } from '@/lib/utils'
 import { hoverTitle } from '@/lib/hover-title'
 
-type TabId = 'basic' | 'limit' | 'captcha' | 'bans' | 'report' | 'events'
+type TabId = 'basic' | 'limit' | 'bans' | 'report' | 'events'
 
 const TABS: { id: TabId; label: MessageKey }[] = [
   { id: 'basic', label: 'securityBasic' },
   { id: 'limit', label: 'securityRateLimit' },
-  { id: 'captcha', label: 'captcha' },
   { id: 'bans', label: 'securityBans' },
   { id: 'report', label: 'securityReport' },
   { id: 'events', label: 'securityEvents' },
@@ -45,7 +41,6 @@ export function SecurityPage() {
   const queryClient = useQueryClient()
   const [tab, setTab] = useState<TabId>('basic')
   const [draft, setDraft] = useState<SecurityConfig | null>(null)
-  const [captcha, setCaptcha] = useState<CaptchaConfig | null>(null)
   const [runtime, setRuntime] = useState<SecurityRuntime | null>(null)
   const [blacklistText, setBlacklistText] = useState('')
   const [whitelistText, setWhitelistText] = useState('')
@@ -58,14 +53,6 @@ export function SecurityPage() {
     const data = configQuery.data
     if (!data) return
     setDraft(data.security)
-    setCaptcha({
-      ...data.captcha,
-      turnstile: data.captcha.turnstile ?? { site_key: '', secret_key: '' },
-      recaptcha: data.captcha.recaptcha ?? { site_key: '', secret_key: '' },
-      hcaptcha: data.captcha.hcaptcha ?? { site_key: '', secret_key: '' },
-      geetest: data.captcha.geetest ?? { captcha_id: '', captcha_key: '' },
-      capjs: data.captcha.capjs ?? { key_id: '', secret_key: '', api_endpoint: '' },
-    })
     setRuntime(data.runtime)
     setBlacklistText((data.security.blacklist ?? []).join('\n'))
     setWhitelistText((data.security.whitelist ?? []).join('\n'))
@@ -74,11 +61,9 @@ export function SecurityPage() {
 
   const patch = (values: Partial<SecurityConfig>) =>
     setDraft((prev) => (prev ? { ...prev, ...values } : prev))
-  const patchCaptcha = (values: Partial<CaptchaConfig>) =>
-    setCaptcha((prev) => (prev ? { ...prev, ...values } : prev))
 
   const save = async () => {
-    if (!draft || !captcha || saving) return
+    if (!draft || saving) return
     setSaving(true)
     try {
       const res = await securityApi.saveConfig({
@@ -90,18 +75,6 @@ export function SecurityPage() {
         whitelist: parseList(whitelistText),
         exclude_paths: parseList(excludePathsText),
         event_retention_days: draft.event_retention_days,
-        captcha: {
-          enabled: captcha.enabled,
-          always: captcha.always,
-          captcha_type: captcha.captcha_type,
-          action_reset: captcha.action_reset,
-          action_limit: captcha.action_limit,
-          turnstile: captcha.turnstile,
-          recaptcha: captcha.recaptcha,
-          hcaptcha: captcha.hcaptcha,
-          geetest: captcha.geetest,
-          capjs: captcha.capjs,
-        },
       })
       queryClient.setQueryData(['security-config'], res)
       toast.success(t('settingSaved'))
@@ -160,7 +133,7 @@ export function SecurityPage() {
             {t('refresh')}
           </Button>
         </Section>
-      ) : draft && captcha && runtime ? (
+      ) : draft && runtime ? (
         <>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
             <Stat label={t('securityTrackedIPs')} value={runtime.tracked_ips} />
@@ -198,7 +171,7 @@ export function SecurityPage() {
                       }))}
                     />
                   </Row>
-                  {draft.action === 'captcha' && !captcha.enabled ? (
+                  {draft.action === 'captcha' && !runtime.captcha_ready ? (
                     <p className="rounded-md bg-warning/10 px-2 py-1.5 text-[11.5px] text-warning">
                       {t('securityCaptchaHint')}
                     </p>
@@ -348,51 +321,6 @@ export function SecurityPage() {
                 </Section>
               ) : null}
 
-              {tab === 'captcha' ? (
-                <Section title={t('captcha')} description={t('securityCaptchaDesc')}>
-                  <ToggleRow
-                    label={t('securityCaptchaEnable')}
-                    isSelected={captcha.enabled}
-                    onChange={(enabled) => patchCaptcha({ enabled })}
-                  />
-                  <ToggleRow
-                    label={t('securityCaptchaAlways')}
-                    isSelected={captcha.always}
-                    onChange={(always) => patchCaptcha({ always })}
-                  />
-                  <Row label={t('securityCaptchaType')}>
-                    <SelectField
-                      value={captcha.captcha_type}
-                      onChange={(captcha_type) => patchCaptcha({ captcha_type })}
-                      options={CAPTCHA_TYPES.map((type) => ({ value: type, label: type }))}
-                    />
-                  </Row>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <Row label={t('securityCaptchaLimit')}>
-                      <Input
-                        type="number"
-                        min={0}
-                        value={String(captcha.action_limit)}
-                        onChange={(event) =>
-                          patchCaptcha({ action_limit: Number(event.target.value) || 0 })
-                        }
-                      />
-                    </Row>
-                    <Row label={t('securityCaptchaReset')}>
-                      <Input
-                        type="number"
-                        min={0}
-                        value={String(captcha.action_reset)}
-                        onChange={(event) =>
-                          patchCaptcha({ action_reset: Number(event.target.value) || 0 })
-                        }
-                      />
-                    </Row>
-                  </div>
-                  <CaptchaCredentials captcha={captcha} onChange={patchCaptcha} />
-                </Section>
-              ) : null}
-
               {tab === 'bans' ? <BanManager /> : null}
               {tab === 'report' ? <AttackReport /> : null}
               {tab === 'events' ? <EventLog /> : null}
@@ -402,114 +330,6 @@ export function SecurityPage() {
       ) : null}
     </div>
   )
-}
-
-/** 验证码服务商的密钥，随上方选择的服务商切换 */
-function CaptchaCredentials({
-  captcha,
-  onChange,
-}: {
-  captcha: CaptchaConfig
-  onChange: (values: Partial<CaptchaConfig>) => void
-}) {
-  const type = captcha.captcha_type
-
-  if (type === 'turnstile' || type === 'recaptcha' || type === 'hcaptcha') {
-    const keys = captcha[type]
-    const update = (patch: Partial<ProviderKeys>) =>
-      onChange({ [type]: { ...keys, ...patch } } as Partial<CaptchaConfig>)
-
-    return (
-      <div className="space-y-1.5 border-t border-border pt-2">
-        <Row label={t('securityCaptchaSiteKey')}>
-          <Input
-            fullWidth
-            autoComplete="off"
-            value={keys.site_key}
-            onChange={(event) => update({ site_key: event.target.value })}
-          />
-        </Row>
-        <Row label={t('securityCaptchaSecretKey')}>
-          <Input
-            fullWidth
-            type="password"
-            autoComplete="off"
-            value={keys.secret_key}
-            onChange={(event) => update({ secret_key: event.target.value })}
-          />
-        </Row>
-      </div>
-    )
-  }
-
-  if (type === 'geetest') {
-    return (
-      <div className="space-y-1.5 border-t border-border pt-2">
-        <Row label="Geetest Captcha ID">
-          <Input
-            fullWidth
-            autoComplete="off"
-            value={captcha.geetest.captcha_id}
-            onChange={(event) =>
-              onChange({ geetest: { ...captcha.geetest, captcha_id: event.target.value } })
-            }
-          />
-        </Row>
-        <Row label="Geetest Captcha Key">
-          <Input
-            fullWidth
-            type="password"
-            autoComplete="off"
-            value={captcha.geetest.captcha_key}
-            onChange={(event) =>
-              onChange({ geetest: { ...captcha.geetest, captcha_key: event.target.value } })
-            }
-          />
-        </Row>
-      </div>
-    )
-  }
-
-  if (type === 'capjs') {
-    return (
-      <div className="space-y-1.5 border-t border-border pt-2">
-        <Row label={t('securityCaptchaKeyID')}>
-          <Input
-            fullWidth
-            autoComplete="off"
-            value={captcha.capjs.key_id}
-            onChange={(event) =>
-              onChange({ capjs: { ...captcha.capjs, key_id: event.target.value } })
-            }
-          />
-        </Row>
-        <Row label={t('securityCaptchaSecretKey')}>
-          <Input
-            fullWidth
-            type="password"
-            autoComplete="off"
-            value={captcha.capjs.secret_key}
-            onChange={(event) =>
-              onChange({ capjs: { ...captcha.capjs, secret_key: event.target.value } })
-            }
-          />
-        </Row>
-        <Row label={t('securityCaptchaEndpoint')}>
-          <Input
-            fullWidth
-            autoComplete="off"
-            placeholder="https://cap.example.com"
-            value={captcha.capjs.api_endpoint}
-            onChange={(event) =>
-              onChange({ capjs: { ...captcha.capjs, api_endpoint: event.target.value } })
-            }
-          />
-        </Row>
-      </div>
-    )
-  }
-
-  return null
 }
 
 function Stat({ label, value, small }: { label: string; value: number | string; small?: boolean }) {

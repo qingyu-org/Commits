@@ -24,12 +24,14 @@ Artalk is an intuitive yet feature-rich comment system, ready for immediate depl
 
 This repository is **清羽评论 (Qingyu Comments)**, a self-maintained fork of [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk). The upstream client API and core comment functionality remain compatible; this fork focuses on backend features, the administration console, and self-hosted deployments.
 
+> **Read this before upgrading:** you can upgrade from upstream Artalk to this fork, but the fork **does not guarantee following upstream** and **may not be downgradable back to upstream**. The export format is promised to match upstream and comment data migrates cleanly; site visit data such as page PV counts and any UV/access logs collected outside Artalk is not part of the export and may be lost — back up the database file directly if you need it. See “Upgrading, downgrading and data compatibility” below.
+
 ## Fork and Upstream
 
 - Upstream repository: [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk)
 - Current repository: [qingyu-org/Commits](https://github.com/qingyu-org/Commits)
 - Upstream documentation: [artalk.js.org](https://artalk.js.org)
-- `master` is based on `upstream/master`; fork-specific commits are kept here and synchronized manually.
+- `master` is based on `upstream/master`; fork-specific commits are kept here and merged manually. **Following upstream is not guaranteed** — read the data-compatibility notes below before upgrading or downgrading.
 - The fork does not publish a separate npm client package. The frontend client remains based on the upstream package, while the server and administration console are maintained here.
 
 ### Current state of this fork
@@ -39,14 +41,15 @@ This repository is **清羽评论 (Qingyu Comments)**, a self-maintained fork of
 - Size: roughly 330 files changed, +23.3k / −9.3k. The server accounts for ~125 files (~+12.4k) and `ui/artalk-sidebar` for ~122 files, while the visitor-facing `ui/artalk` client changes only 18 files by roughly 110 lines — the comment widget itself stays close to upstream.
 - Administration console: `ui/artalk-sidebar` is a React 19 console built on HeroUI v3, Tailwind CSS v4, TanStack Router and TanStack Query. It talks to the same `/api/v2` endpoints as before, runs at 430px inside the widget's iframe, keeps every locale of the widget client and adds no hard-coded deployment details. See [Administration console](#administration-console).
 - Accounts: upstream already provides password and social login. What this fork adds is what happens after login — self-service password changes, binding and unbinding third-party identities, and a security page — plus login and sign-up integrated into the sidebar so ordinary users can manage their own profile without the admin console.
-- Compatibility: the public API and the widget's events and options match upstream; every addition is opt-in and off by default.
+- Compatibility: the public API and the widget's events and frontend options match upstream; the backend `artalk.yml` uses this fork's grouped layout, and a legacy flat config is migrated automatically with a backup. Every addition is opt-in and off by default.
 
-### Hard fork and data compatibility
+### Upgrading, downgrading and data compatibility (read first)
 
-- Starting with **v2.10.1** this repository is a hard fork: upstream changes are still merged by hand, but the fork’s schema and configuration keep moving ahead of upstream.
-- **Upgrading from upstream to this fork is additive.** Drop in a binary built from this repository and start it with your existing `artalk.yml`: on start it creates the tables and columns the fork added (`moderation_logs`, `security_events`, `ip_bans` and `users.is_ai_assistant`), and de-duplicates the auth-identity table before adding its unique indexes. Nothing existing is rewritten or dropped. The new configuration sections (`security`, `console`, `http.trusted_proxies`, …) are optional — left empty they keep the old behaviour, and with `security.enabled: false` the upstream limiter still runs. The administration console is replaced wholesale and holds no data.
-- **Data compatibility is not guaranteed.** The fork adds its own tables and columns (`moderation_logs`, `security_events`, `ip_bans`, `users.is_ai_assistant`) and migrates them automatically on start. A database written by this fork is not guaranteed to be readable by an upstream release, and the reverse only holds for the Artalk tables the two share. Export a backup before upgrading across the fork point.
-- **Export always works, in the upstream format.** The console’s *Transfer* page produces `.artrans` archives with the untouched upstream export handler, so the file format is identical to upstream Artalk. Import accepts backups from upstream and from this fork, so data can move in either direction.
+- **Upgrading from upstream Artalk to this fork is supported.** Drop in a binary built from this repository and start it with your existing `artalk.yml`: on start it migrates the legacy flat configuration into the `server` / `storage` / `site` / `content` / `security` / `notify` / `auth` layout, backs the original up as `artalk.yml.bak-<timestamp>`, and keeps the old environment variable names working. It also creates the tables and columns the fork added (`moderation_logs`, `security_events`, `ip_bans` and `users.is_ai_assistant`), and de-duplicates the auth-identity table before adding its unique indexes. Nothing is deleted from the database: it only gains tables and columns. The config is re-grouped and renamed with its values preserved — a few deprecated keys are folded into their new homes (for example `allow_origins` → `server.trusted_domains`), and the original file is backed up first. The new configuration sections (`security`, `site.console`, `server.http.trusted_proxies`, …) are optional — left empty they keep the old behaviour, and with `security.enabled: false` the upstream limiter still runs. The administration console is replaced wholesale and holds no data.
+- **Following upstream is not guaranteed.** Upstream changes are merged by hand as needed, but the fork's schema, configuration and console keep moving ahead. Do not treat this repository as a live mirror of upstream, and do not assume a new upstream behaviour will appear here automatically.
+- **Downgrading to upstream may not work.** A database written by this fork may contain tables and columns an upstream release does not know. Reverse compatibility only covers the Artalk tables both sides share. Before downgrading, export from the *Transfer* page and back up the database file and `artalk.yml` separately.
+- **The export format is identical to upstream — that is a promise.** The console's *Transfer* page produces `.artrans` archives with the untouched upstream export handler, so the format matches upstream Artalk exactly. Import accepts backups from upstream and from this fork, so comment data can move in either direction.
+- **Comment data is safe; site visit data may be lost.** `.artrans` walks the comments table and embeds the matching user, page and site fields. It does not contain page PV counts, nor any UV or access logs collected outside Artalk, nor the fork's moderation logs, security events and ban list. Those do not come back from an export after a migration or downgrade; back up the database file itself (for example `data/artalk.db` for SQLite) if you need them.
 
 ## Differences from Upstream
 
@@ -64,7 +67,7 @@ The assistant is stored as a dedicated user identity, separate from its configur
 
 ### Comment interception
 
-Synchronous local keyword interception is available under `moderator.intercept`. Enter comma-separated keywords to match against both the nickname and comment content. A match returns HTTP `400`, prevents persistence and notifications, and records the rejected content in the moderation log. The feature is disabled by default and uses a small local list to avoid external dictionary and performance overhead.
+Synchronous local keyword interception is available under `content.moderation.intercept`. Enter comma-separated keywords to match against both the nickname and comment content. A match returns HTTP `400`, prevents persistence and notifications, and records the rejected content in the moderation log. The feature is disabled by default and uses a small local list to avoid external dictionary and performance overhead.
 
 ### Security hardening
 
@@ -75,7 +78,7 @@ An opt-in `security` block (off by default) adds rate limiting, banning and atta
 - IPs that keep tripping inside a configured window are auto-banned; manual and CIDR bans live in `ip_bans`, config-file bans are read-only in the console.
 - Blocked requests are stored in `security_events` (IP region, path, UA, site, account, counts), pruned after a retention period, and aggregated into a report by kind, day, top IPs and top paths.
 - Admins and whitelisted IPs are not counted; only write methods are; the legacy `LimiterGuard` yields when security is enabled so nothing is counted or challenged twice.
-- The console's 安全防护 page owns both the `security` and `captcha` blocks — limits, exempt paths, whitelist and blacklist, the captcha type and every provider's keys, bans, report and records — and edits them in place (a YAML patch that preserves comments, applied without a restart). 系统设置 no longer lists those two blocks.
+- The console's 安全防护 page owns the `security` block — limits, exempt paths, whitelist and blacklist, bans, report and records — and edits it in place (a YAML patch that preserves comments, applied without a restart). Captcha settings (enable, provider, keys) are site configuration and live under 站点配置 → 验证码, stored as `site.captcha`. 系统设置 no longer lists either block.
 
 ### Administration console
 
@@ -88,7 +91,7 @@ An opt-in `security` block (off by default) adds rate limiting, banning and atta
 - The comment list is not reimplemented: the page mounts the widget's own list element, so rendering, replying, moderation and AI-assistant behavior stay exactly as the public client does them.
 - Every request still goes through the widget's API client (`ctx.getApi()`), so tokens, guest credentials and error messages behave as before; the backend was not changed for this rewrite.
 - One component per job: every list pages through the same pager (page numbers with gaps, first/last jumps, a live total and a page-size picker that remembers the choice), and every comment card takes its look from one stylesheet (`src/styles/comments.css`) instead of the widget defaults.
-- The console is brandable from its own **Console** page (name, icon, description, custom CSS/JS), stored in the `console` section of the config file and served by `GET/PUT /api/v2/sidebar/console`; the name and description also appear on the sign-in screen.
+- The console is brandable from its own **Console** page (name, icon, description, custom CSS/JS), stored in `site.console` and served by `GET/PUT /api/v2/sidebar/console`; captcha settings live in `site.captcha`; the name and description also appear on the sign-in screen.
 - **My account** is the single page for the profile form, the credential change, linked identities and sign-out; the avatar in the corner opens a small menu that jumps to that page, switches between the management and visitor views, and signs out. Inside the widget iframe the host page's close button can cover the avatar, but every one of those actions is also reachable from the navigation and from that page.
 - All nine locales of the console are kept in sync (`src/i18n-en.ts` defines the message schema), and it contains no deployment-specific values.
 
@@ -164,8 +167,8 @@ docker run -d \
     -p 8080:23366 \
     -v $(pwd)/data:/data \
     -e "TZ=America/New_York" \
-    -e "ATK_LOCALE=en" \
-    -e "ATK_SITE_DEFAULT=Artalk Blog" \
+    -e "ATK_SERVER_LOCALE=en" \
+    -e "ATK_SITE_NAME=Artalk Blog" \
     -e "ATK_SITE_URL=https://example.com" \
     artalk/artalk-go
 ```

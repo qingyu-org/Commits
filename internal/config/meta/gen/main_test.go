@@ -26,7 +26,7 @@ func TestGenerateConfigMetadata(t *testing.T) {
 		parsed, err := parser.ParseFile(token.NewFileSet(), outputFile, source, 0)
 		require.NoError(t, err)
 		require.Equal(t, "config", parsed.Name.Name)
-		require.Contains(t, string(source), `"ATK_SITE_DEFAULT": "site_default"`)
+		require.Contains(t, string(source), `"ATK_SITE_NAME": "site.name"`)
 		require.Contains(t, string(source), "var OptionsMetaCache")
 	})
 
@@ -40,7 +40,7 @@ func TestGenerateConfigMetadata(t *testing.T) {
 		require.NoError(t, json.Unmarshal(data, &options))
 		require.Condition(t, func() bool {
 			for _, option := range options {
-				if option.Env == "ATK_SITE_DEFAULT" && option.Path == "site_default" {
+				if option.Env == "ATK_SITE_NAME" && option.Path == "site.name" {
 					return option.AllowsSet
 				}
 			}
@@ -60,7 +60,7 @@ func TestGenerateConfigMetadata(t *testing.T) {
 		require.NoError(t, err)
 		require.Contains(t, string(data), header+start)
 		require.Contains(t, string(data), "## General options\n\n| Env | Default | Description | Key |")
-		require.Contains(t, string(data), "| **ATK_SITE_DEFAULT** |")
+		require.Contains(t, string(data), "| **ATK_SITE_NAME** |")
 		require.Contains(t, string(data), end+footer)
 		require.NotContains(t, string(data), "Old table")
 	})

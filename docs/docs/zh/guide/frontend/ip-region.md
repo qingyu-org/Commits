@@ -14,9 +14,9 @@ Artalk 支持以下两种数据库格式，选择其中一种即可。已有配�
 
 - [下载标准版](https://cdn.jsdelivr.net/npm/qqwry.ipdb/qqwry.ipdb) / [备用下载](https://unpkg.com/qqwry.ipdb/qqwry.ipdb)
 
-将文件保存为 `./data/qqwry.ipdb`，并将 `ip_region.db_path` 设置为该路径。请保留 `.ipdb` 扩展名，Artalk 会据此选择 IPDB 读取器，无需额外设置数据库类型。不要使用 `qqwry.raw.ipdb` 原版，它没有独立、完整的省市字段，不适用于这里的精度设置。
+将文件保存为 `./data/qqwry.ipdb`，并将 `site.ip_region.db_path` 设置为该路径。请保留 `.ipdb` 扩展名，Artalk 会据此选择 IPDB 读取器，无需额外设置数据库类型。不要使用 `qqwry.raw.ipdb` 原版，它没有独立、完整的省市字段，不适用于这里的精度设置。
 
-IPDB 读取器会在首次查询时将整个文件载入内存，后续查询复用已加载的数据，不受 `cache.enabled` 开关影响。替换 IPDB 文件后，请重启 Artalk 以加载新数据。
+IPDB 读取器会在首次查询时将整个文件载入内存，后续查询复用已加载的数据，不受 `storage.cache.enabled` 开关影响。替换 IPDB 文件后，请重启 Artalk 以加载新数据。
 
 ### ip2region（`.xdb`）
 
@@ -41,14 +41,15 @@ Artalk 兼容 ip2region 上游的旧版（`国家|区域|省份|城市|运营商
 配置文件：
 
 ```yaml
-# IP 属地
-ip_region:
-  # 启用 IP 属地展示
-  enabled: false
-  # 数据文件路径（.xdb 或标准版 .ipdb）
-  db_path: ./data/qqwry.ipdb
-  # 显示精度 ["province", "city", "country"]
-  precision: province
+site:
+  # IP 属地
+  ip_region:
+    # 启用 IP 属地展示
+    enabled: false
+    # 数据文件路径（.xdb 或标准版 .ipdb）
+    db_path: ./data/qqwry.ipdb
+    # 显示精度 ["province", "city", "country"]
+    precision: province
 ```
 
 ## 获取准确的 IP 地址

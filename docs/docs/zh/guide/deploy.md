@@ -16,8 +16,8 @@ docker run -d \
     -p 8080:23366 \
     -v $(pwd)/data:/data \
     -e "TZ=Asia/Shanghai" \
-    -e "ATK_LOCALE=zh-CN" \
-    -e "ATK_SITE_DEFAULT=Artalk 的博客" \
+    -e "ATK_SERVER_LOCALE=zh-CN" \
+    -e "ATK_SITE_NAME=Artalk 的博客" \
     -e "ATK_SITE_URL=https://example.com" \
     artalk/artalk-go
 ```
@@ -147,8 +147,8 @@ services:
       - ./data:/data
     environment:
       - TZ=Asia/Shanghai
-      - ATK_LOCALE=zh-CN
-      - ATK_SITE_DEFAULT=Artalk 的博客
+      - ATK_SERVER_LOCALE=zh-CN
+      - ATK_SITE_NAME=Artalk 的博客
       - ATK_SITE_URL=https://your_domain
 ```
 

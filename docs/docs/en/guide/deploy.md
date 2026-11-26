@@ -16,8 +16,8 @@ docker run -d \
     -p 8080:23366 \
     -v $(pwd)/data:/data \
     -e "TZ=America/New_York" \
-    -e "ATK_LOCALE=en" \
-    -e "ATK_SITE_DEFAULT=Artalk Blog" \
+    -e "ATK_SERVER_LOCALE=en" \
+    -e "ATK_SITE_NAME=Artalk Blog" \
     -e "ATK_SITE_URL=https://example.com" \
     artalk/artalk-go
 ```
@@ -144,8 +144,8 @@ services:
       - ./data:/data
     environment:
       - TZ=America/New_York
-      - ATK_LOCALE=en
-      - ATK_SITE_DEFAULT=Artalk Blog
+      - ATK_SERVER_LOCALE=en
+      - ATK_SITE_NAME=Artalk Blog
       - ATK_SITE_URL=https://your_domain
 ```
 

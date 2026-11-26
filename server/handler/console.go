@@ -57,7 +57,7 @@ func ConsoleGet(app *core.App, router fiber.Router) {
 
 // ConsoleSave 保存控制台的品牌信息与自定义 CSS / JS
 //
-// 只改动 `console` 段，配置文件中的注释与其他配置保持不变，保存后立即生效（不重启服务）。
+// 只改动 `site.console` 段，配置文件中的注释与其他配置保持不变，保存后立即生效（不重启服务）。
 // 脚本会在控制台页面内执行，请只填写自己信任的代码。
 //
 // @Id           ConsoleSave
@@ -146,12 +146,12 @@ func consoleUpdates(app *core.App, p *ParamsConsoleSave) (map[string]any, error)
 				return nil, errConsoleCodeTooLarge
 			}
 		}
-		updates["console."+field.key] = value
+		updates["site.console."+field.key] = value
 	}
 
 	// 内容没有变化时不写文件，避免无意义的磁盘写入和配置热重载
 	for _, key := range []string{"name", "icon", "description", "css", "js"} {
-		updateKey := "console." + key
+		updateKey := "site.console." + key
 		if v, ok := updates[updateKey]; !ok || v == consoleField(current, key) {
 			delete(updates, updateKey)
 		}

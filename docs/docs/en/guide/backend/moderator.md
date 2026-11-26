@@ -2,39 +2,40 @@
 
 Artalk supports multiple comment filtering methods to intercept spam comments. It offers integration with online APIs like Akismet, Tencent Cloud Content Safety, Alibaba Cloud Content Safety, and local offline keyword libraries. You can further enhance comment moderation by combining it with the [captcha](./captcha.md) feature, making it hard for spam comments to get through.
 
-You can modify this configuration in the settings interface of the [Dashboard](../frontend/sidebar.md#settings), or configure it through [configuration files](./config.md#comment-moderation-moderator) or [environment variables](../env.md#comment-moderation).
+You can modify this configuration in the settings interface of the [Dashboard](../frontend/sidebar.md#settings), or configure it through [configuration files](./config.md) or [environment variables](../env.md#comment-moderation).
 
 ## Configuration File
 
-The complete `moderator` configuration is as follows:
+The complete `content.moderation` configuration is as follows:
 
 ```yaml
-# Comment Moderation
-moderator:
-  pending_default: false # New comments default to "pending review" status
-  api_fail_block: false # Intercept comments even if the spam detection API request fails
-  # akismet.com anti-spam
-  akismet_key: ''
-  # Tencent Cloud Text Content Safety (tms)
-  tencent: # https://cloud.tencent.com/document/product/1124/64508
-    enabled: false
-    secret_id: ''
-    secret_key: ''
-    region: ap-guangzhou
-  # Alibaba Cloud Content Safety
-  aliyun: # https://help.aliyun.com/document_detail/28417.html
-    enabled: false
-    access_key_id: ''
-    access_key_secret: ''
-    region: cn-shanghai
-  # Keyword library filtering
-  keywords:
-    enabled: false
-    pending: false # Set to pending review if matched
-    files: # Support multiple keyword files
-      - './data/keyword_1.txt'
-    file_sep: "\n" # Keyword file content separator
-    replace_to: 'x' # Replacement character
+content:
+  # Comment Moderation
+  moderation:
+    pending_default: false # New comments default to "pending review" status
+    api_fail_block: false # Intercept comments even if the spam detection API request fails
+    # akismet.com anti-spam
+    akismet_key: ''
+    # Tencent Cloud Text Content Safety (tms)
+    tencent: # https://cloud.tencent.com/document/product/1124/64508
+      enabled: false
+      secret_id: ''
+      secret_key: ''
+      region: ap-guangzhou
+    # Alibaba Cloud Content Safety
+    aliyun: # https://help.aliyun.com/document_detail/28417.html
+      enabled: false
+      access_key_id: ''
+      access_key_secret: ''
+      region: cn-shanghai
+    # Keyword library filtering
+    keywords:
+      enabled: false
+      pending: false # Set to pending review if matched
+      files: # Support multiple keyword files
+        - './data/keyword_1.txt'
+      file_sep: "\n" # Keyword file content separator
+      replace_to: 'x' # Replacement character
 ```
 
 ## Default Pending Mode
@@ -42,8 +43,9 @@ moderator:
 Enable new comments to default to "pending review" status:
 
 ```yaml
-moderator:
-  pending_default: true
+content:
+  moderation:
+    pending_default: true
 ```
 
 ## Akismet
@@ -57,8 +59,9 @@ You can easily apply for an `akismet_key` on the [Akismet official website](http
 ![](/images/akismet/2.png)
 
 ```yaml
-moderator:
-  akismet_key: your_key
+content:
+  moderation:
+    akismet_key: your_key
 ```
 
 ## Tencent Cloud Text Content Safety
@@ -68,12 +71,13 @@ Refer to: [Tencent Cloud Documentation](https://cloud.tencent.com/document/produ
 After enabling "Text Content Safety", add a Secret with permissions in "Access Management" - "API Key Management", and fill in the configuration:
 
 ```yaml
-moderator:
-  tencent:
-    enabled: true
-    secret_id: ''
-    secret_key: ''
-    region: ap-guangzhou
+content:
+  moderation:
+    tencent:
+      enabled: true
+      secret_id: ''
+      secret_key: ''
+      region: ap-guangzhou
 ```
 
 ## Alibaba Cloud Content Safety
@@ -83,12 +87,13 @@ Refer to: [Alibaba Cloud Documentation](https://help.aliyun.com/document_detail/
 After enabling "Alibaba Cloud Content Safety", create an Access Key in the Alibaba Cloud backend and fill in the configuration:
 
 ```yaml
-moderator:
-  aliyun:
-    enabled: true
-    access_key_id: ''
-    access_key_secret: ''
-    region: cn-shanghai
+content:
+  moderation:
+    aliyun:
+      enabled: true
+      access_key_id: ''
+      access_key_secret: ''
+      region: cn-shanghai
 ```
 
 ## Keyword Library Filtering
@@ -96,14 +101,15 @@ moderator:
 If you prefer not to rely on remote APIs, you can configure and import keyword files locally to let Artalk detect spam comments based on keywords:
 
 ```yaml
-moderator:
-  keywords:
-    enabled: true
-    pending: false # Set to pending review if matched
-    files: # Support multiple keyword files
-      - ./data/keyword_1.txt
-    file_sep: "\n" # Keyword file content separator
-    replace_to: 'x' # Replacement character
+content:
+  moderation:
+    keywords:
+      enabled: true
+      pending: false # Set to pending review if matched
+      files: # Support multiple keyword files
+        - ./data/keyword_1.txt
+      file_sep: "\n" # Keyword file content separator
+      replace_to: 'x' # Replacement character
 ```
 
 - **pending**: Whether to set the comment to pending review status upon successful match.

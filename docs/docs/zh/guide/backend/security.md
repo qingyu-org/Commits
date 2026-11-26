@@ -12,8 +12,10 @@
 - **攻击报表**：按类型、日期、IP、路径汇总拦截情况；
 - **攻击记录**：逐条保留被拦截的请求（IP、路径、UA、站点、账号、计数），便于回查与手动封禁。
 
-配置可以在 [控制中心](../frontend/sidebar.md) 的「安全」页面在线修改并立即生效（只改动配置文件中的
-`security` 与 `captcha` 两段，保留文件中的注释与其他配置，不会重启服务）。
+配置可以在 [控制中心](../frontend/sidebar.md) 的「安全防护」页面在线修改并立即生效（只改动配置文件中的
+`security` 段，保留文件中的注释与其他配置，不会重启服务）。验证码本身的启用开关、类型与服务商密钥
+在「站点配置 → 验证码」中维护；`PUT /api/v2/security/config` 仍然接受 `captcha` 字段，供旧版
+控制台和脚本兼容使用。
 
 ## 配置文件
 
@@ -45,22 +47,23 @@ security:
 ```
 
 ::: tip
-`action: captcha` 依赖 `captcha.enabled: true`。若验证码未启用，配置加载时会自动降级为
+`action: captcha` 依赖 `site.captcha.enabled: true`。若验证码未启用，配置加载时会自动降级为
 `action: reject` 并输出一条警告日志，避免出现「要求验证码但发不出验证码」的情况。
 :::
 
 ## 来源 IP 与可信代理
 
 限频、封禁、攻击记录都建立在「来源 IP」之上。当 Artalk 位于反向代理或 CDN 之后，真实 IP 只能从
-代理头读取（`http.proxy_header`，默认 `X-Forwarded-For`）；而这个头客户端可以自己构造——
+代理头读取（`server.http.proxy_header`，默认 `X-Forwarded-For`）；而这个头客户端可以自己构造——
 如果无条件放行，攻击者每次换一个假 IP 就能拿到新的计数桶，限频与封禁都形同虚设。
 
 ```yaml
-http:
-  proxy_header: X-Forwarded-For # 代理头名，直连部署请留空
-  trusted_proxies: # 只有这些地址发来的代理头才作数（IP 或 CIDR）
-    - 127.0.0.1
-    - 10.0.0.0/8
+server:
+  http:
+    proxy_header: X-Forwarded-For # 代理头名，直连部署请留空
+    trusted_proxies: # 只有这些地址发来的代理头才作数（IP 或 CIDR）
+      - 127.0.0.1
+      - 10.0.0.0/8
 ```
 
 - 留空（默认）：保持旧行为，任何来源的代理头都生效；
@@ -122,8 +125,8 @@ http:
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `GET` | `/api/v2/security/config` | 读取 `security`、`captcha` 配置与运行时状态 |
-| `PUT` | `/api/v2/security/config` | 部分更新配置，仅改动 `security` 与 `captcha` 两段，立即生效（见下方字段） |
+| `GET` | `/api/v2/security/config` | 读取 `security`、`captcha` 配置与运行时状态（`captcha` 供兼容保留） |
+| `PUT` | `/api/v2/security/config` | 部分更新配置；`security` 由「安全防护」页面使用，`captcha` 由「站点配置」页面使用，立即生效（见下方字段） |
 | `GET` | `/api/v2/security/stats` | 运行时统计（追踪 IP 数、生效封禁数、全站计数），可带 `ip` 参数查询单个 IP |
 | `GET` | `/api/v2/security/events` | 攻击记录列表，支持 `ip`、`kind`、`scope`、`days`、`limit`、`offset` |
 | `DELETE` | `/api/v2/security/events/:id` | 删除单条记录 |
@@ -142,17 +145,17 @@ http:
 | `auto_ban` | 自动封禁的开关、阈值、窗口与时长 |
 | `blacklist` / `whitelist` | 支持单个 IP 与 CIDR 网段 |
 | `exclude_paths` | 不计入限频的路径，须以 `/` 开头，尾斜杠会被去掉，默认 `/captcha/verify` |
-| `captcha.enabled` / `captcha.always` / `captcha.captcha_type` | 验证码开关与类型 |
-| `captcha.action_reset` / `captcha.action_limit` | 原有的操作间隔与限频阈值 |
-| `captcha.turnstile` / `captcha.recaptcha` / `captcha.hcaptcha` | `{site_key, secret_key}` |
-| `captcha.geetest` | `{captcha_id, captcha_key}` |
-| `captcha.capjs` | `{key_id, secret_key, api_endpoint}` |
+| `site.captcha.enabled` / `site.captcha.always` / `site.captcha.captcha_type` | 验证码开关与类型 |
+| `site.captcha.action_reset` / `site.captcha.action_limit` | 原有的操作间隔与限频阈值 |
+| `site.captcha.turnstile` / `site.captcha.recaptcha` / `site.captcha.hcaptcha` | `{site_key, secret_key}` |
+| `site.captcha.geetest` | `{captcha_id, captcha_key}` |
+| `site.captcha.capjs` | `{key_id, secret_key, api_endpoint}` |
 
 写入时使用 YAML 节点补丁，保留配置文件里的注释、键顺序与缩进；接口未接管的环境变量在此之后仍然优先。
 
 ## 与原有验证码配置的关系
 
-启用 `security.enabled` 后，原有的 `LimiterGuard`（`captcha.action_limit` 的计数）会自动让位，
+启用 `security.enabled` 后，原有的 `LimiterGuard`（`site.captcha.action_limit` 的计数）会自动让位，
 由安全防护统一计数与挑战，避免同一请求被两次计数或连续弹出两次验证码。
 
 未启用 `security.enabled` 时，行为与上游完全一致。

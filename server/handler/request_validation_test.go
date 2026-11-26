@@ -60,7 +60,7 @@ func TestManagementTemplatesAndStatus(t *testing.T) {
 		flowRequest(t, router, "GET", path, nil, "", 403)
 		var response handler.ResponseSettingTemplate
 		require.NoError(t, json.Unmarshal(flowRequest(t, router, "GET", path, nil, admin, 200), &response))
-		require.Contains(t, response.Yaml, "site_default:")
+		require.Contains(t, response.Yaml, "server:")
 	}
 	for _, token := range []string{"", admin} {
 		var status handler.ResponseUserStatus

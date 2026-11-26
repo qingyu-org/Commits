@@ -36,30 +36,36 @@ func NewFromFile(cfgFile string) (*Config, error) {
 
 // NewFromYAML loads the proposed contents of a configuration file.
 func NewFromYAML(cfgFile string, data []byte) (*Config, error) {
+	// 旧版 Artalk 的扁平布局先转换成新的分组布局；已经是新布局时原样返回。
+	migrated, _, err := MigrateYAMLBytes(data)
+	if err != nil {
+		return nil, fmt.Errorf("config file migrate error: %w", err)
+	}
+
 	kf := koanf.New(".")
-	if err := kf.Load(rawbytes.Provider(data), yaml.Parser()); err != nil {
+	if err := kf.Load(rawbytes.Provider(migrated), yaml.Parser()); err != nil {
 		return nil, fmt.Errorf("config file read error: %w", err)
 	}
 
-	// load environment variables and merge into the loaded config
+	// 旧环境变量先加载，新环境变量后加载；两者同时存在时新变量名优先。
 	const envPrefix = "ATK_"
+	if err := kf.Load(env_provider.Provider(envPrefix, LegacyEnvPathMap), nil); err != nil {
+		return nil, fmt.Errorf("legacy config environment variable parse error: %w", err)
+	}
 	if err := kf.Load(env_provider.Provider(envPrefix, EnvPathMapCache), nil); err != nil {
 		return nil, fmt.Errorf("config environment variable parse error: %w", err)
 	}
 
-	// create new config instance
-	conf := &Config{
-		cfgFile: cfgFile,
-	}
-
-	// use koanf parser to decode config file to instance
-	if err := kf.Unmarshal("", conf); err != nil {
+	var fileConf FileConfig
+	if err := kf.Unmarshal("", &fileConf); err != nil {
 		return nil, fmt.Errorf("config file parse error: %w", err)
 	}
 
+	conf := fileConf.toConfig()
+	conf.cfgFile = cfgFile
+
 	// patch config
 	{
-		conf.historyPatch()
 		conf.normalPatch()
 		conf.i18nPatch(data)
 		conf.ipRegionPatch()
@@ -74,24 +80,31 @@ func (conf *Config) GetCfgFileLoaded() string {
 
 // 配置修补
 func (conf *Config) normalPatch() {
+	// AdminNotify.Email 在文件中可以省略，后续的继承逻辑需要有非空指针。
+	if conf.AdminNotify.Email == nil {
+		conf.AdminNotify.Email = &AdminEmailConf{
+			Enabled: true, // 默认开启管理员邮件通知
+		}
+	}
+
 	// 检查 app_key 是否设置
 	if strings.TrimSpace(conf.AppKey) == "" {
 		conf.AppKey = utils.RandomString(16)
-		log.Warn("config `app_key` is not set, now it is random value")
+		log.Warn("config `server.app_key` is not set, now it is random value")
 	}
 
 	// 检查时区
 	conf.TimeZone = strings.TrimSpace(conf.TimeZone)
 	if conf.TimeZone == "" {
 		conf.TimeZone = "Local"
-		log.Warn("config `timezone` is not set, now it is: " + strconv.Quote(conf.TimeZone))
+		log.Warn("config `server.timezone` is not set, now it is: " + strconv.Quote(conf.TimeZone))
 	}
 
 	// 默认站点配置
 	conf.SiteDefault = strings.TrimSpace(conf.SiteDefault)
 	if conf.SiteDefault == "" {
 		conf.SiteDefault = "Default Site"
-		log.Warn("config `site_default` is not set, now it is: " + strconv.Quote(conf.SiteDefault))
+		log.Warn("config `site.name` is not set, now it is: " + strconv.Quote(conf.SiteDefault))
 	}
 
 	// 缓存配置
@@ -191,7 +204,7 @@ func (conf *Config) normalPatch() {
 	if conf.Security.Enabled {
 		// 验证码动作依赖验证码模块，未启用时降级为直接拒绝，避免出现「要求验证码却没有验证码」的死循环
 		if conf.Security.ActionType() == SecurityActionCaptcha && !conf.Captcha.Enabled {
-			log.Warn("config `security.action` is \"captcha\" but `captcha.enabled` is false, fallback to \"reject\"")
+			log.Warn("config `security.action` is \"captcha\" but `site.captcha.enabled` is false, fallback to \"reject\"")
 			conf.Security.Action = SecurityActionReject
 		}
 		if conf.Security.RateLimit.IP.IsUnlimited() && conf.Security.RateLimit.Global.IsUnlimited() &&
@@ -203,7 +216,7 @@ func (conf *Config) normalPatch() {
 	// 图片上传存放路径默认设置
 	if conf.ImgUpload.Path == "" {
 		conf.ImgUpload.Path = "./data/artalk-img/"
-		log.Warn("[Image Upload] img_upload.path is not configured, using the default value: " + strconv.Quote(conf.ImgUpload.Path))
+		log.Warn("[Image Upload] site.img_upload.path is not configured, using the default value: " + strconv.Quote(conf.ImgUpload.Path))
 	}
 
 	// HTTP 配置默认值
@@ -211,7 +224,7 @@ func (conf *Config) normalPatch() {
 		conf.HTTP.BodyLimit = 100
 	}
 	if conf.HTTP.ProxyHeader == nil {
-		log.Warn("config `http.proxy_header` is not set, not it is: \"X-Forwarded-For\". If you are not using a reverse proxy or CDN, please set it to blank for preventing IP spoofing.")
+		log.Warn("config `server.http.proxy_header` is not set, not it is: \"X-Forwarded-For\". If you are not using a reverse proxy or CDN, please set it to blank for preventing IP spoofing.")
 		// The reason it doesn't default to empty here is that the default value in the old version
 		// was "X-Forwarded-For", and there is no new field in the conf file for this (the parse result would be a nil pointer).
 		//
@@ -232,7 +245,7 @@ func (conf *Config) normalPatch() {
 	}
 	conf.HTTP.TrustedProxies = trustedProxies
 	if len(trustedProxies) == 0 && conf.HTTP.GetProxyHeader() != "" {
-		log.Warn("config `http.trusted_proxies` is not set, the proxy header is accepted from any address. A caller can then fake its source IP and step around the IP bans and per-IP rate limit. If Artalk sits behind a proxy or CDN, list its addresses here (IP or CIDR).")
+		log.Warn("config `server.http.trusted_proxies` is not set, the proxy header is accepted from any address. A caller can then fake its source IP and step around the IP bans and per-IP rate limit. If Artalk sits behind a proxy or CDN, list its addresses here (IP or CIDR).")
 	}
 
 	// 社交登录配置
@@ -257,7 +270,7 @@ func (conf *Config) i18nPatch(confRaw []byte) {
 			}
 		}
 
-		log.Warn("config `locale` is not set, now it is: " + strconv.Quote(conf.Locale))
+		log.Warn("config `server.locale` is not set, now it is: " + strconv.Quote(conf.Locale))
 	} else if conf.Locale == "zh" {
 		conf.Locale = "zh-CN"
 	}
@@ -305,37 +318,6 @@ func (conf *Config) ipRegionPatch() {
 	// 默认精确到省
 	if conf.IPRegion.Precision == "" {
 		conf.IPRegion.Precision = string(IPRegionProvince)
-	}
-}
-
-// 配置修补 for 历史版本
-func (conf *Config) historyPatch() {
-	if conf.Captcha.ActionTimeout != 0 {
-		log.Warn("The config option `captcha.action_timeout` is deprecated, please use `captcha.action_reset` instead")
-		if conf.Captcha.ActionReset == 0 {
-			conf.Captcha.ActionReset = conf.Captcha.ActionTimeout
-		}
-	}
-	if len(conf.AllowOrigins) != 0 {
-		log.Warn("The config option `allow_origins` is deprecated, please use `trusted_domains` instead")
-		if len(conf.TrustedDomains) == 0 {
-			conf.TrustedDomains = conf.AllowOrigins
-		}
-	}
-
-	// @version < 2.2.0
-	if conf.Notify != nil {
-		log.Warn("The config option `notify` is deprecated, please use `admin_notify` instead")
-		conf.AdminNotify = *conf.Notify
-	}
-	if conf.AdminNotify.Email == nil {
-		conf.AdminNotify.Email = &AdminEmailConf{
-			Enabled: true, // 默认开启管理员邮件通知
-		}
-	}
-	if conf.Email.MailSubjectToAdmin != "" {
-		log.Warn("The config option `email.mail_subject_to_admin` is deprecated, please use `admin_notify.email.mail_subject` instead")
-		conf.AdminNotify.Email.MailSubject = conf.Email.MailSubjectToAdmin
 	}
 }
 

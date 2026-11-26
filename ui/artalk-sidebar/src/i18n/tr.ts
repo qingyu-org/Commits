@@ -33,6 +33,13 @@ export const tr: MessageSchema = {
   settingSaveFailed: 'Ayarlar kaydedilemedi',
   settingNotice:
     'Not: Bazı yapılandırma seçeneklerinin etkili olması için manuel olarak yeniden başlatılması gerekebilir.',
+  settingsGroupSite: 'Site ve arayüz',
+  settingsGroupContent: 'İçerik ve moderasyon',
+  settingsGroupNotify: 'Bildirimler',
+  settingsGroupAuth: 'Giriş ve hesaplar',
+  settingsGroupStorage: 'Veri ve önbellek',
+  settingsGroupRuntime: 'Çalışma ortamı',
+  settingsGroupOther: 'Diğer',
   apply: 'Uygula',
   updateComplete: 'Güncelleme tamamlandı',
   updateReady: 'Güncellemeye hazır...',

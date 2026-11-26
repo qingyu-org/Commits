@@ -31,17 +31,18 @@ docker exec -it artalk artalk admin
 （可选操作）通过配置文件添加管理员：
 
 ```yaml
-admin_users:
-  - name: admin
-    email: admin@example.com
-    password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
-    badge_name: 管理员
-    badge_color: '#0083FF'
-  - name: admin2
-    email: admin2@example.com
-    password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
-    badge_name: 小管理员
-    badge_color: '#0083FF'
+auth:
+  admin_users:
+    - name: admin
+      email: admin@example.com
+      password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
+      badge_name: 管理员
+      badge_color: '#0083FF'
+    - name: admin2
+      email: admin2@example.com
+      password: (bcrypt)$2y$10$ti4vZYIrxVN8rLcYXVgXCO.GJND0dyI49r7IoF3xqIx8bBRmIBZRm
+      badge_name: 小管理员
+      badge_color: '#0083FF'
 ```
 
 每项配置的解释：
@@ -82,7 +83,8 @@ admin_users:
   注：禁止后该管理员用户仍可以收到来自他人的 @AT 回复，只是当用户对页面进行评论时 (创建根评论时) 不发送邮件通知。
 
 ```yaml
-admin_users:
-  - name: admin
-    receive_email: false # ← 强制不接收邮件
+auth:
+  admin_users:
+    - name: admin
+      receive_email: false # ← 强制不接收邮件
 ```

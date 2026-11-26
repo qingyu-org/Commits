@@ -2,30 +2,31 @@
 
 Artalk supports sending email notifications to users through various methods such as SMTP protocol, Alibaba Cloud Email Service, and system Sendmail command invocation.
 
-You can modify this configuration in the settings interface of the [Dashboard](../frontend/sidebar.md#settings), or configure it through [configuration files](./config.md#email-notifications-email) or [environment variables](../env.md#email-notifications).
+You can modify this configuration in the settings interface of the [Dashboard](../frontend/sidebar.md#settings), or configure it through [configuration files](./config.md) or [environment variables](../env.md#email-notifications).
 
 ## Configuration File
 
-The complete `email` configuration is as follows:
+The complete `notify.mail` configuration is as follows:
 
 ```yaml
-# Email Notifications
-email:
-  enabled: false # Master Switch
-  send_type: smtp # Sending Method [smtp, ali_dm, sendmail]
-  send_name: '{{reply_nick}}' # Sender's Nickname
-  send_addr: example@qq.com # Sender's Address
-  mail_subject: '[{{site_name}}] You have received a reply from @{{reply_nick}}'
-  mail_tpl: default # Email Template File
-  smtp:
-    host: smtp.qq.com
-    port: 587
-    username: example@qq.com
-    password: ''
-  ali_dm: # https://help.aliyun.com/document_detail/29444.html
-    access_key_id: '' # Access Key ID issued by Alibaba Cloud
-    access_key_secret: '' # Secret key for encryption
-    account_name: example@example.com # Sending address configured in the management console
+notify:
+  # Email Notifications
+  mail:
+    enabled: false # Master Switch
+    send_type: smtp # Sending Method [smtp, ali_dm, sendmail]
+    send_name: '{{reply_nick}}' # Sender's Nickname
+    send_addr: example@qq.com # Sender's Address
+    mail_subject: '[{{site_name}}] You have received a reply from @{{reply_nick}}'
+    mail_tpl: default # Email Template File
+    smtp:
+      host: smtp.qq.com
+      port: 587
+      username: example@qq.com
+      password: ''
+    ali_dm: # https://help.aliyun.com/document_detail/29444.html
+      access_key_id: '' # Access Key ID issued by Alibaba Cloud
+      access_key_secret: '' # Secret key for encryption
+      account_name: example@example.com # Sending address configured in the management console
 ```
 
 ### Choosing a Sending Method
@@ -33,40 +34,43 @@ email:
 The configuration item `enabled` enables email notifications, and `send_type` is used to select the sending method. Options are: `smtp`, `ali_dm`, `sendmail`.
 
 ```yaml
-email:
-  enabled: true
-  send_type: smtp # Sending Method
-  # Other configurations omitted...
-  smtp:
-    # SMTP Configuration...
-  ali_dm:
-    # Alibaba Cloud Push Configuration...
+notify:
+  mail:
+    enabled: true
+    send_type: smtp # Sending Method
+    # Other configurations omitted...
+    smtp:
+      # SMTP Configuration...
+    ali_dm:
+      # Alibaba Cloud Push Configuration...
 ```
 
 ### SMTP Configuration
 
 ```yaml
-# Email Notifications
-email:
-  enabled: true
-  send_type: smtp # Selecting smtp
-  smtp:
-    host: smtp.qq.com
-    port: 587
-    username: example@qq.com
-    password: ''
+notify:
+  # Email Notifications
+  mail:
+    enabled: true
+    send_type: smtp # Selecting smtp
+    smtp:
+      host: smtp.qq.com
+      port: 587
+      username: example@qq.com
+      password: ''
 ```
 
 ### Alibaba Cloud Push Configuration
 
 ```yaml
-email:
-  enabled: true
-  send_type: ali_dm # Selecting ali_dm
-  ali_dm:
-    access_key_id: '' # Access Key ID issued by Alibaba Cloud
-    access_key_secret: '' # Secret key for encryption
-    account_name: example@example.com # Sending address configured in the management console
+notify:
+  mail:
+    enabled: true
+    send_type: ali_dm # Selecting ali_dm
+    ali_dm:
+      access_key_id: '' # Access Key ID issued by Alibaba Cloud
+      access_key_secret: '' # Secret key for encryption
+      account_name: example@example.com # Sending address configured in the management console
 ```
 
 Refer to: [Alibaba Cloud Official Documentation](https://help.aliyun.com/document_detail/29444.html)
@@ -81,14 +85,17 @@ The email will include a comment reply button, linking to the given PageKey on t
 
 ### Template Variables
 
-You can use template variables in `mail_subject` and `mail_subject_to_admin` as well as in the email template file:
+You can use template variables in `notify.mail.mail_subject` and `notify.admin.email.mail_subject` as well as in the email template file:
 
 ```yaml
-email:
-  # Other configurations omitted...
-  mail_subject: '[{{site_name}}] You have received a reply from @{{reply_nick}}'
-  mail_subject_to_admin: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
-  mail_tpl: default # Email Template File
+notify:
+  mail:
+    # Other configurations omitted...
+    mail_subject: '[{{site_name}}] You have received a reply from @{{reply_nick}}'
+    mail_tpl: default # Email Template File
+  admin:
+    email:
+      mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
 ```
 
 Variables follow the "Mustache" syntax, outputting a variable with `double braces` + `variable name`:
@@ -289,9 +296,10 @@ You can set `mail_tpl` to a "specific file path" to use an external custom email
 For example, set `mail_tpl` to `"/root/Artalk/data/mail_tpl/your_email_template.html"`
 
 ```yaml
-email:
-  mail_tpl: /root/Artalk/data/mail_tpl/your_email_template.html
-  # Other configurations omitted...
+notify:
+  mail:
+    mail_tpl: /root/Artalk/data/mail_tpl/your_email_template.html
+    # Other configurations omitted...
 ```
 
 Then, there should be a file at this path:
@@ -315,11 +323,13 @@ Artalk includes many preset email templates, such as `mail_tpl: "default"`, whic
 Email notifications target both administrators and regular users. You can set different subjects for emails sent to administrators via the following configuration:
 
 ```yaml
-admin_notify:
-  enabled: true
-  mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
+notify:
+  admin:
+    email:
+      enabled: true
+      mail_subject: '[{{site_name}}] Your article "{{page_title}}" has a new reply'
 ```
 
-Note: The old `email.mail_subject_to_admin` configuration item has been deprecated. Please use the above instead.
+Note: The old `email.mail_subject_to_admin` item has been deprecated. Use `notify.admin.email.mail_subject` instead.
 
 Artalk supports various methods to send notifications to administrators, not limited to emails. Refer to: [Diverse Push Notifications](./admin_notify.md#email-notifications).

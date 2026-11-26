@@ -138,8 +138,9 @@ func SecurityConfigGet(app *core.App, router fiber.Router) {
 
 // SecurityConfigSave 保存安全防护配置
 //
-// 只改动 `security` 与 `captcha` 相关字段，配置文件中的注释与其他配置保持不变，
-// 保存后立即生效（不重启服务）。
+// 只改动 `security` 与 `site.captcha` 相关字段，配置文件中的注释与其他配置保持不变，
+// 保存后立即生效（不重启服务）。控制台的「安全防护」页面只提交 `security`，
+// 「站点配置」页面只提交 `site.captcha`；保留旧版控制台和脚本一次更新两组的能力。
 //
 // @Id           SecurityConfigSave
 // @Summary      保存安全防护配置
@@ -304,47 +305,47 @@ func securityConfigUpdates(p *ParamsSecurityConfigSave) (map[string]any, error) 
 
 	if p.Captcha != nil {
 		if p.Captcha.Enabled != nil {
-			updates["captcha.enabled"] = *p.Captcha.Enabled
+			updates["site.captcha.enabled"] = *p.Captcha.Enabled
 		}
 		if p.Captcha.Always != nil {
-			updates["captcha.always"] = *p.Captcha.Always
+			updates["site.captcha.always"] = *p.Captcha.Always
 		}
 		if p.Captcha.CaptchaType != nil {
 			captchaType := strings.TrimSpace(*p.Captcha.CaptchaType)
 			if !validCaptchaTypes[captchaType] {
 				return nil, errInvalidCaptchaType
 			}
-			updates["captcha.captcha_type"] = captchaType
+			updates["site.captcha.captcha_type"] = captchaType
 		}
 		if p.Captcha.ActionReset != nil {
 			if *p.Captcha.ActionReset < 0 {
 				return nil, errInvalidCaptchaLimit
 			}
-			updates["captcha.action_reset"] = *p.Captcha.ActionReset
+			updates["site.captcha.action_reset"] = *p.Captcha.ActionReset
 		}
 		if p.Captcha.ActionLimit != nil {
 			if *p.Captcha.ActionLimit < 0 {
 				return nil, errInvalidCaptchaLimit
 			}
-			updates["captcha.action_limit"] = *p.Captcha.ActionLimit
+			updates["site.captcha.action_limit"] = *p.Captcha.ActionLimit
 		}
 		if p.Captcha.Geetest != nil {
-			updates["captcha.geetest.captcha_id"] = strings.TrimSpace(p.Captcha.Geetest.CaptchaID)
-			updates["captcha.geetest.captcha_key"] = strings.TrimSpace(p.Captcha.Geetest.CaptchaKey)
+			updates["site.captcha.geetest.captcha_id"] = strings.TrimSpace(p.Captcha.Geetest.CaptchaID)
+			updates["site.captcha.geetest.captcha_key"] = strings.TrimSpace(p.Captcha.Geetest.CaptchaKey)
 		}
 		if p.Captcha.Turnstile != nil {
-			providerUpdates(updates, "captcha.turnstile", p.Captcha.Turnstile.SiteKey, p.Captcha.Turnstile.SecretKey)
+			providerUpdates(updates, "site.captcha.turnstile", p.Captcha.Turnstile.SiteKey, p.Captcha.Turnstile.SecretKey)
 		}
 		if p.Captcha.ReCaptcha != nil {
-			providerUpdates(updates, "captcha.recaptcha", p.Captcha.ReCaptcha.SiteKey, p.Captcha.ReCaptcha.SecretKey)
+			providerUpdates(updates, "site.captcha.recaptcha", p.Captcha.ReCaptcha.SiteKey, p.Captcha.ReCaptcha.SecretKey)
 		}
 		if p.Captcha.HCaptcha != nil {
-			providerUpdates(updates, "captcha.hcaptcha", p.Captcha.HCaptcha.SiteKey, p.Captcha.HCaptcha.SecretKey)
+			providerUpdates(updates, "site.captcha.hcaptcha", p.Captcha.HCaptcha.SiteKey, p.Captcha.HCaptcha.SecretKey)
 		}
 		if p.Captcha.CapJS != nil {
-			updates["captcha.capjs.key_id"] = strings.TrimSpace(p.Captcha.CapJS.KeyID)
-			updates["captcha.capjs.secret_key"] = strings.TrimSpace(p.Captcha.CapJS.SecretKey)
-			updates["captcha.capjs.api_endpoint"] = strings.TrimSpace(p.Captcha.CapJS.APIEndpoint)
+			updates["site.captcha.capjs.key_id"] = strings.TrimSpace(p.Captcha.CapJS.KeyID)
+			updates["site.captcha.capjs.secret_key"] = strings.TrimSpace(p.Captcha.CapJS.SecretKey)
+			updates["site.captcha.capjs.api_endpoint"] = strings.TrimSpace(p.Captcha.CapJS.APIEndpoint)
 		}
 	}
 

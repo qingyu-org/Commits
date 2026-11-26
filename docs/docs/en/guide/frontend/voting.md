@@ -11,14 +11,15 @@ You can find the "UI Settings" in the Dashboard to modify the "Vote Button" opti
 Environment variable for the vote button:
 
 ```
-ATK_FRONTEND_VOTE=1
+ATK_SITE_FRONTEND_VOTE=1
 ```
 
 Configuration file for the vote button:
 
 ```yaml
-frontend:
-  vote: true
+site:
+  frontend:
+    vote: true
 ```
 
 ### Down Button
@@ -28,14 +29,15 @@ By default, Artalk does not display the Down button. You can find the "UI Settin
 Environment variable for the Down button:
 
 ```
-ATK_FRONTEND_VOTE_DOWN=1
+ATK_SITE_FRONTEND_VOTEDOWN=1
 ```
 
 Configuration file for the Down button:
 
 ```yaml
-frontend:
-  voteDown: true
+site:
+  frontend:
+    voteDown: true
 ```
 
 ## Page Voting

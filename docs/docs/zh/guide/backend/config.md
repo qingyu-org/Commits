@@ -4,6 +4,10 @@
 
 推荐在侧边栏 “[控制中心](../frontend/sidebar.md)” 通过图形界面修改配置，无需手动编辑配置文件。
 
+::: tip 配置布局
+本 Fork 把配置整理为 `server`、`storage`、`site`、`content`、`security`、`notify`、`auth` 七个分组。旧版 Artalk 的扁平 `artalk.yml` 会在启动时自动迁移并保留备份（`artalk.yml.bak-<时间戳>`），旧环境变量名也继续可用；下文示例均使用新布局。
+:::
+
 ## 环境变量
 
 可通过环境变量配置，参考文档：[环境变量](../env.md)。
@@ -34,25 +38,27 @@ artalk gen conf -lang zh-CN ./artalk.yml
 wget -O artalk.yml https://raw.githubusercontent.com/ArtalkJS/Artalk/master/conf/artalk.example.zh-CN.yml
 ```
 
-## 加密密钥 `app_key`
+## 加密密钥 `server.app_key`
 
-在 Artalk 启动之前，你需要配置一个 `app_key` 用于对网站内容进行安全加密：
+在 Artalk 启动之前，你需要配置一个 `server.app_key` 用于对网站内容进行安全加密：
 
 ```yaml
-app_key: <任意的字符>
+server:
+  app_key: <任意的字符>
 ```
 
-## 语言 `locale`
+## 语言 `server.locale`
 
 设置 Artalk 的语言。遵循 Unicode BCP 47 规范，该项默认为 "zh-CN" (简体中文)。
 
 ```yml
-locale: zh-CN
+server:
+  locale: zh-CN
 ```
 
 详情参考：[多语言](../frontend/i18n.md)
 
-## 数据库 `db`
+## 数据库 `storage.db`
 
 Artalk 支持连接多种数据库，支持 SQLite、MySQL、PostgreSQL、SQL Server 配置如下：
 
@@ -61,9 +67,10 @@ Artalk 支持连接多种数据库，支持 SQLite、MySQL、PostgreSQL、SQL Se
 SQLite 是轻型数据库，使用单个文件存储数据，无需额外运行程序，尤其适合小型站点，例如个人博客。
 
 ```yaml
-db:
-  type: sqlite
-  file: ./data/artalk.db
+storage:
+  db:
+    type: sqlite
+    file: ./data/artalk.db
 ```
 
 #### MySQL / PostgreSQL / SQL Server
@@ -71,44 +78,47 @@ db:
 修改 `type` 为你的数据库类型：
 
 ```yaml
-db:
-  type: mysql # sqlite, mysql, pgsql, mssql
-  name: artalk # 数据库名
-  host: localhost # 地址
-  port: 3306 # 端口
-  user: root # 账号
-  password: '' # 密码
-  charset: utf8mb4 # 编码格式
-  table_prefix: '' # 表前缀 (例如："atk_")
-  ssl: false # 启用 SSL
-  prepare_stmt: true # 预编译语句
+storage:
+  db:
+    type: mysql # sqlite, mysql, pgsql, mssql
+    name: artalk # 数据库名
+    host: localhost # 地址
+    port: 3306 # 端口
+    user: root # 账号
+    password: '' # 密码
+    charset: utf8mb4 # 编码格式
+    table_prefix: '' # 表前缀 (例如："atk_")
+    ssl: false # 启用 SSL
+    prepare_stmt: true # 预编译语句
 ```
 
 数据表将在 Artalk 启动时自动完成创建，无需额外操作。
 
 #### 数据库连接字符串 (DSN)
 
-如有需要，你还可以手动配置 `db.dsn` 来指定数据库连接字符串，例如：
+如有需要，你还可以手动配置 `storage.db.dsn` 来指定数据库连接字符串，例如：
 
 ```yaml
-db:
-  type: mysql
-  dsn: mysql://myuser:mypassword@localhost:3306/mydatabase?tls=skip-verify
+storage:
+  db:
+    type: mysql
+    dsn: mysql://myuser:mypassword@localhost:3306/mydatabase?tls=skip-verify
 ```
 
 更多内容参考：[@go-sql-driver/mysql:README.md](https://github.com/go-sql-driver/mysql)
 
-## 服务器 `http`
+## 服务器 `server.http`
 
 ```yaml
-http:
-  # 请求体大小限制 (单位：MB)
-  body_limit: 100
-  # 代理标头名 (当使用 CDN 时填写 `X-Forwarded-For` 获取用户真实 IP)
-  proxy_header: ""
+server:
+  http:
+    # 请求体大小限制 (单位：MB)
+    body_limit: 100
+    # 代理标头名 (当使用 CDN 时填写 `X-Forwarded-For` 获取用户真实 IP)
+    proxy_header: ""
 ```
 
-## 管理员 `admin_users`
+## 管理员 `auth.admin_users`
 
 你需要配置管理员账户，这样才能通过「[控制中心](../frontend/sidebar.md)」对站点内容进行管理。
 
@@ -116,12 +126,13 @@ Artalk 支持多站点，你可以创建多个管理员账户，为其分配站�
 
 详情参考：[管理员 × 多站点](./multi-site.md)
 
-## 可信域名 `trusted_domains`
+## 可信域名 `server.trusted_domains`
 
 ```yaml
-trusted_domains:
-  - https://前端使用域名A.com
-  - https://前端使用域名B.com
+server:
+  trusted_domains:
+    - https://前端使用域名A.com
+    - https://前端使用域名B.com
 ```
 
 仅允许列表中的域名访问后端 API，限制来自列表外的域名跨域请求。
@@ -138,10 +149,10 @@ trusted_domains:
 
 默认站点地址 `ATK_SITE_URL` 配置项也会被自动加入可信域名列表。
 
-另外，你也可以在启动时通过环境变量 `ATK_TRUSTED_DOMAINS` 来配置可信域名，例如：
+另外，你也可以在启动时通过环境变量 `ATK_SERVER_TRUSTED_DOMAINS` 来配置可信域名，例如：
 
 ```bash
-ATK_TRUSTED_DOMAINS="https://a.com https://b.org" artalk server
+ATK_SERVER_TRUSTED_DOMAINS="https://a.com https://b.org" artalk server
 ```
 
 请注意，环境变量将覆盖配置文件中的设置。
@@ -156,23 +167,25 @@ ATK_TRUSTED_DOMAINS="https://a.com https://b.org" artalk server
 
 开启自动抓取后，评论触发的自动补标题每个 Artalk 实例每秒最多启动一个任务，最多同时执行四个，相同 URL 的进行中任务不会重复执行。繁忙时跳过本次自动补标题，不影响评论提交，后续评论或后台刷新可以重试。管理员手动、批量刷新不受自动任务频率限制，但仍检查可信名单。每个任务最多跟随 10 次跳转，总耗时最多 30 秒；只读取页面头部的前 2 MiB，大页面的正文不会导致已读取的标题失效。
 
-## 自动抓取页面标题 `page_title_auto_fetch`
+## 自动抓取页面标题 `server.page_title_auto_fetch`
 
 ```yaml
-# 关闭可禁用标题自动抓取功能（可以手动抓取），提高安全性
-page_title_auto_fetch: false
+server:
+  # 关闭可禁用标题自动抓取功能（可以手动抓取），提高安全性
+  page_title_auto_fetch: false
 ```
 
 默认关闭，旧配置省略此项也不会自动抓取。只有设为 `true` 后，提交评论才可能为缺少标题的页面触发自动抓取。客户端提交的页面标题仍正常保存，页面创建和 PV 统计不受影响。管理员仍可在后台手动更新单个页面或全部页面的标题，手动抓取仍受可信域名检查及抓取超时、大小和跳转限制约束。
 
-也可通过环境变量 `ATK_PAGE_TITLE_AUTO_FETCH=true` 开启。
+也可通过环境变量 `ATK_SERVER_PAGE_TITLE_AUTO_FETCH=true`（旧名 `ATK_PAGE_TITLE_AUTO_FETCH` 仍可用） 开启。
 
-## 默认站点 `site_default`
+## 默认站点 `site.name` / `site.url`
 
 如果你觉得大概是不会用到 Artalk 的多站点功能，可以直接将该项配置为你的站点名，例如：
 
 ```yaml
-site_default: Artalk 官网
+site:
+  name: Artalk 官网
 ```
 
 然后在前端直接使用这个站点名：
@@ -183,57 +196,59 @@ Artalk.init({ site: 'Artalk 官网' })
 
 这样，你就无需在侧边栏的[控制中心](../frontend/sidebar.md#控制中心)手动创建站点。
 
-## 界面配置 `frontend`
+## 界面配置 `site.frontend`
 
-在 Artalk 的配置文件 `artalk.yml` 可以配置 `frontend` 字段来控制前端界面，例如：
+在 Artalk 的配置文件 `artalk.yml` 可以配置 `site.frontend` 字段来控制前端界面，例如：
 
 ```yaml
-frontend:
-  placeholder: 键入内容...
-  noComment: 「此时无声胜有声」
-  sendBtn: 发送评论
-  emoticons: 'https://raw.githubusercontent.com/ArtalkJS/Emoticons/master/grps/default.json'
-  # ----- 此处省略 -------
-  # 与前端配置项名称保持一致
+site:
+  frontend:
+    placeholder: 键入内容...
+    noComment: 「此时无声胜有声」
+    sendBtn: 发送评论
+    emoticons: 'https://raw.githubusercontent.com/ArtalkJS/Emoticons/master/grps/default.json'
+    # ----- 此处省略 -------
+    # 与前端配置项名称保持一致
 ```
 
-一份完整的后端 `frontend` 字段配置文件可供参考：[artalk.example.zh-CN.yml](https://github.com/ArtalkJS/Artalk/blob/master/conf/artalk.example.zh-CN.yml)
+一份完整的后端 `site.frontend` 字段配置文件可供参考：[artalk.example.zh-CN.yml](https://github.com/ArtalkJS/Artalk/blob/master/conf/artalk.example.zh-CN.yml)
 
-## 邮件通知 `email`
+## 邮件通知 `notify.mail`
 
 配置邮件通知，让回复通过邮件的形式通知目标用户，你可以自定义邮件发送者名称、标题、模版等。
 
 详情参考：[后端 · 邮件通知](./email.md)
 
-## 多元推送 `admin_notify`
+## 多元推送 `notify.admin`
 
 你可以配置多种消息发送方式，例如飞书、Telegram 等，当收到新的评论时通知管理员。
 
 详情参考：[后端 · 多元推送](./admin_notify.md)
 
-## 评论审核 `moderator`
+## 评论审核 `content.moderation`
 
 配置评论审核来自动拦截垃圾评论。
 
 详情参考：[后端 · 评论审核](./moderator.md)
 
-## 验证码 `captcha`
+## 验证码 `site.captcha`
 
 支持图片、滑动验证码，通过验证码对请求频率进行限制。
 
 详情参考：[后端 · 验证码](./captcha.md)
 
-## 高速缓存 `cache`
+## 高速缓存 `storage.cache`
 
 为节省内存资源占用，缓存默认关闭。如果你对网站性能有较高要求，请手动开启。你还可以连接外部缓存服务器，支持 Redis 和 Memcache。
 
 ```yaml
-cache:
-  enabled: true # 启用缓存 (默认关闭)
-  type: builtin # 支持 redis, memcache, builtin (自带缓存)
-  expires: 30 # 缓存过期时间 (单位：分钟)
-  warm_up: false # 程序启动时预热缓存
-  server: '' # 连接缓存服务器 (例如："localhost:6379")
+storage:
+  cache:
+    enabled: true # 启用缓存 (默认关闭)
+    type: builtin # 支持 redis, memcache, builtin (自带缓存)
+    expires: 30 # 缓存过期时间 (单位：分钟)
+    warm_up: false # 程序启动时预热缓存
+    server: '' # 连接缓存服务器 (例如："localhost:6379")
 ```
 
 - **warm_up**：缓存预热功能。设置为 `true`，在 Artalk 启动时会立刻对数据库内容进行全面缓存，如果你的评论数据较多，多达上万条，启动时间可能会延长。
@@ -246,29 +261,31 @@ cache:
 Redis 身份认证、数据库配置：
 
 ```yaml
-# 缓存
-cache:
-  # 省略其他配置项...
-  redis:
-    network: tcp # 连接方式 (tcp 或 unix)
-    username: '' # 用户名
-    password: '' # 密码
-    db: 0 # 使用零号数据库
+storage:
+  # 缓存
+  cache:
+    # 省略其他配置项...
+    redis:
+      network: tcp # 连接方式 (tcp 或 unix)
+      username: '' # 用户名
+      password: '' # 密码
+      db: 0 # 使用零号数据库
 ```
 
 <!-- 技术细节：[Artalk 缓存机制 时序图.png](/images/artalk/artalk-cache.png) -->
 <!-- ![](/images/artalk/artalk-cache.png) -->
 
-## 监听地址 `host`
+## 监听地址 `server.host`
 
 Artalk 的默认 HTTP 端口为 23366，你可以在配置文件中指定：
 
 ```yaml
-host: '0.0.0.0'
-port: 23366
+server:
+  host: '0.0.0.0'
+  port: 23366
 ```
 
-配置 `host` 监听地址为 `0.0.0.0` 将 Artalk 服务暴露到全网可访问范围。
+配置 `server.host` 监听地址为 `0.0.0.0` 将 Artalk 服务暴露到全网可访问范围。
 
 使用 `host: '::'` 可监听 IPv6，也支持 `[::1]` 等带方括号的地址。在支持双栈的系统上，`0.0.0.0` 和 `::` 会同时接受 IPv4 和 IPv6 连接。
 
@@ -280,13 +297,14 @@ port: 23366
 artalk server --host 127.0.0.1 --port 8080
 ```
 
-## 加密传输 `ssl`
+## 加密传输 `server.ssl`
 
 ```yaml
-ssl:
-  enabled: true
-  cert_path: ''
-  key_path: ''
+server:
+  ssl:
+    enabled: true
+    cert_path: ''
+    key_path: ''
 ```
 
 你可以配置该项，让 HTTP 升级为 HTTPS，通过 SSL 协议加密传输数据。
@@ -296,18 +314,19 @@ ssl:
 
 你也可以直接反向代理 Artalk 本地服务器，然后在例如 Nginx 启用 HTTPS。
 
-## 时区配置 `timezone`
+## 时区配置 `server.timezone`
 
 ```yaml
-timezone: Asia/Shanghai
+server:
+  timezone: Asia/Shanghai
 ```
 
 该值填写你所在地时区，对应 IANA 数据库时区名，参考：[Wikipedia](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) / [RFC-6557](https://www.rfc-editor.org/rfc/rfc6557.html)。
 
-`timezone` 设置的是 Artalk 应用使用的时区，可以与宿主系统或容器的 `TZ` 时区不同。也可以使用环境变量 `ATK_TIMEZONE` 设置相同配置：
+`server.timezone` 设置的是 Artalk 应用使用的时区，可以与宿主系统或容器的 `TZ` 时区不同。也可以使用环境变量 `ATK_SERVER_TIMEZONE` 设置相同配置：
 
 ```bash
-ATK_TIMEZONE=Asia/Shanghai artalk server
+ATK_SERVER_TIMEZONE=Asia/Shanghai artalk server
 ```
 
 ::: warning 修改后需要重启
@@ -321,24 +340,26 @@ UTC-07:00   America/Los_Angeles
 UTC-04:00   America/New_York
 ```
 
-## 登录超时 `login_timeout`
+## 登录超时 `auth.login_timeout`
 
 该值设定管理员账户登录 JWT 令牌的有效期，单位：秒。
 
 例如，3 天有效：
 
 ```yaml
-login_timeout: 259200
+auth:
+  login_timeout: 259200
 ```
 
-## 日志配置 `log`
+## 日志配置 `server.log`
 
 打开日志后，系统错误等信息将被记录到设定的文件中。
 
 ```yaml
-log:
-  enabled: true # 总开关
-  filename: ./data/artalk.log # 日志文件路径
+server:
+  log:
+    enabled: true # 总开关
+    filename: ./data/artalk.log # 日志文件路径
 ```
 
 日志为 JSON 格式，可以通过使用 Linux 的 `tail` 命令结合 `jq` 工具查看：
@@ -349,12 +370,13 @@ tail -f ./data/artalk.log | jq
 
 如果你是 Grafana 用户，可以结合 Loki 和 Promtail 来实现日志的收集和查询。
 
-## 调试模式 `debug`
+## 调试模式 `server.debug`
 
 将 `debug` 配置为 `true` 启用调试模式。
 
 ```yaml
-debug: true
+server:
+  debug: true
 ```
 
 ## 工作目录 `-w` 参数

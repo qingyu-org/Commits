@@ -4,66 +4,67 @@ Artalk 支持通过多元推送功能以多种方式发送管理员通知。
 
 支持 **Telegram**、**飞书**、**企业微信**、**钉钉**、**Bark**、**Slack**、**LINE**，并且多种方式可以同时启用。
 
-你可以在 [控制中心](../frontend/sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](./config.md#多元推送-admin-notify) 或 [环境变量](../env.md#多元推送) 进行配置。
+你可以在 [控制中心](../frontend/sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](./config.md) 或 [环境变量](../env.md#多元推送) 进行配置。
 
 ## 配置文件
 
-完整的 `admin_notify` 配置如下：
+完整的 `notify.admin` 配置如下：
 
 ::: details 点击显示
 
 ```yaml
-# 多元推送
-admin_notify:
-  # 通知模版
-  notify_tpl: default
-  noise_mode: false
-  # 邮件通知管理员
-  email:
-    enabled: true # 当使用其他推送方式时，可以关闭管理员邮件通知
-    mail_subject: '[{{site_name}}] 您的文章「{{page_title}}」有新回复'
-    mail_tpl: ''
-  # Telegram
-  telegram:
-    enabled: false
-    api_token: ''
-    receivers:
-      - 7777777
-  # 飞书
-  lark:
-    enabled: false
-    webhook_url: ''
-  # 企业微信
-  wecom:
-    enabled: false
-    webhook_url: ''
-  # 钉钉
-  ding_talk:
-    enabled: false
-    token: ''
-    secret: ''
-  # Bark
-  bark:
-    enabled: false
-    server: http://day.app/xxxxxxx/
-  # Slack
-  slack:
-    enabled: false
-    oauth_token: ''
-    receivers:
-      - CHANNEL_ID
-  # LINE
-  line:
-    enabled: false
-    channel_secret: ''
-    channel_access_token: ''
-    receivers:
-      - USER_ID_1
-      - GROUP_ID_1
-  # WebHook
-  webhook:
-    enabled: false
-    url: ''
+notify:
+  # 多元推送
+  admin:
+    # 通知模版
+    notify_tpl: default
+    noise_mode: false
+    # 邮件通知管理员
+    email:
+      enabled: true # 当使用其他推送方式时，可以关闭管理员邮件通知
+      mail_subject: '[{{site_name}}] 您的文章「{{page_title}}」有新回复'
+      mail_tpl: ''
+    # Telegram
+    telegram:
+      enabled: false
+      api_token: ''
+      receivers:
+        - 7777777
+    # 飞书
+    lark:
+      enabled: false
+      webhook_url: ''
+    # 企业微信
+    wecom:
+      enabled: false
+      webhook_url: ''
+    # 钉钉
+    ding_talk:
+      enabled: false
+      token: ''
+      secret: ''
+    # Bark
+    bark:
+      enabled: false
+      server: http://day.app/xxxxxxx/
+    # Slack
+    slack:
+      enabled: false
+      oauth_token: ''
+      receivers:
+        - CHANNEL_ID
+    # LINE
+    line:
+      enabled: false
+      channel_secret: ''
+      channel_access_token: ''
+      receivers:
+        - USER_ID_1
+        - GROUP_ID_1
+    # WebHook
+    webhook:
+      enabled: false
+      url: ''
 ```
 
 :::
@@ -73,10 +74,12 @@ admin_notify:
 通过邮件的方式向管理员发送消息通知。
 
 ```yaml
-admin_notify:
-  enabled: true # 当使用其他推送方式时，可以关闭管理员邮件通知
-  mail_subject: '[{{site_name}}] 您的文章「{{page_title}}」有新回复'
-  mail_tpl: ''
+notify:
+  admin:
+    email:
+      enabled: true # 当使用其他推送方式时，可以关闭管理员邮件通知
+      mail_subject: '[{{site_name}}] 您的文章「{{page_title}}」有新回复'
+      mail_tpl: ''
 ```
 
 当使用其他推送方式时，可以关闭管理员邮件通知。
@@ -85,21 +88,22 @@ admin_notify:
 
 ### 管理员邮件模板
 
-- 配置项 `mail_subject` 为发送给管理员的邮件标题。
-- 配置项 `mail_tpl` 为发送给管理员的邮件选用特定的[邮件模板](./email.md#邮件模板)（填写邮件模板文件路径）。
+- 配置项 `notify.admin.email.mail_subject` 为发送给管理员的邮件标题。
+- 配置项 `notify.admin.email.mail_tpl` 为发送给管理员的邮件选用特定的[邮件模板](./email.md#邮件模板)（填写邮件模板文件路径）。
 
-  (当该项留空时，将继承 `email.mail_tpl` 配置项)
+  (当该项留空时，将继承 `notify.mail.mail_tpl` 配置项)
 
 ## Telegram
 
 ```yaml
-admin_notify:
-  # Telegram
-  telegram:
-    enabled: true
-    api_token: ''
-    receivers:
-      - 7777777
+notify:
+  admin:
+    # Telegram
+    telegram:
+      enabled: true
+      api_token: ''
+      receivers:
+        - 7777777
 ```
 
 - `api_token`：TG Bot 的 API Token。
@@ -132,11 +136,12 @@ export https_proxy=http://127.0.0.1:7890
 ## 飞书
 
 ```yaml
-admin_notify:
-  # 飞书
-  lark:
-    enabled: true
-    webhook_url: ''
+notify:
+  admin:
+    # 飞书
+    lark:
+      enabled: true
+      webhook_url: ''
 ```
 
 - `webhook_url`：填入创建群组机器人时得到的 WebHook 地址。
@@ -160,11 +165,12 @@ admin_notify:
 ## 企业微信
 
 ```yaml
-admin_notify:
-  # 企业微信
-  wecom:
-    enabled: true
-    webhook_url: ''
+notify:
+  admin:
+    # 企业微信
+    wecom:
+      enabled: true
+      webhook_url: ''
 ```
 
 - `webhook_url`：填入创建群机器人时得到的 WebHook 地址。
@@ -187,12 +193,13 @@ admin_notify:
 ## 钉钉
 
 ```yaml
-admin_notify:
-  # 钉钉
-  ding_talk:
-    enabled: true
-    token: ''
-    secret: ''
+notify:
+  admin:
+    # 钉钉
+    ding_talk:
+      enabled: true
+      token: ''
+      secret: ''
 ```
 
 可参考：[钉钉开放文档](https://open.dingtalk.com/document/robots/custom-robot-access)
@@ -200,11 +207,12 @@ admin_notify:
 ## Bark
 
 ```yaml
-admin_notify:
-  # Bark
-  bark:
-    enabled: true
-    server: http://day.app/xxxxxxx/
+notify:
+  admin:
+    # Bark
+    bark:
+      enabled: true
+      server: http://day.app/xxxxxxx/
 ```
 
 [Bark](https://github.com/Finb/Bark) 是一款开源的 iOS App，并且[支持自托管](https://github.com/Finb/bark-server)，你能使用 Bark 轻松地推送消息给你的 iOS 设备。
@@ -216,37 +224,40 @@ admin_notify:
 ## Slack
 
 ```yaml
-admin_notify:
-  # Slack
-  slack:
-    enabled: true
-    oauth_token: ''
-    receivers:
-      - CHANNEL_ID
+notify:
+  admin:
+    # Slack
+    slack:
+      enabled: true
+      oauth_token: ''
+      receivers:
+        - CHANNEL_ID
 ```
 
 ## LINE
 
 ```yaml
-admin_notify:
-  # LINE
-  line:
-    enabled: true
-    channel_secret: ''
-    channel_access_token: ''
-    receivers:
-      - USER_ID_1
-      - GROUP_ID_1
+notify:
+  admin:
+    # LINE
+    line:
+      enabled: true
+      channel_secret: ''
+      channel_access_token: ''
+      receivers:
+        - USER_ID_1
+        - GROUP_ID_1
 ```
 
 ## 通知模版
 
 ```yaml
-admin_notify:
-  notify_tpl: default
+notify:
+  admin:
+    notify_tpl: default
 ```
 
-配置项 `admin_notify.notify_tpl` 可设置为自定义通知模版「文件路径」，默认的通知模版为：
+配置项 `notify.admin.notify_tpl` 可设置为自定义通知模版「文件路径」，默认的通知模版为：
 
 ```
 @{{reply_nick}}:
@@ -261,8 +272,9 @@ admin_notify:
 ## 待审评论仍然发送通知 `notify_pending`
 
 ```yaml
-admin_notify:
-  notify_pending: false
+notify:
+  admin:
+    notify_pending: false
 ```
 
 `notify_pending` 默认为关闭状态，当该项设置为 `false` 时，待审评论不会发送通知。你可以在控制中心查看所有待审核的评论。
@@ -270,13 +282,14 @@ admin_notify:
 ## 嘈杂模式 `noise_mode`
 
 ```yaml
-admin_notify:
-  noise_mode: false
+notify:
+  admin:
+    noise_mode: false
 ```
 
 `noise_mode` 默认为关闭状态，当该项设置为 `false` 时，站内仅向管理员回复的消息会发送通知，例如「普通用户 A」回复「普通用户 B」，这两个用户之间的通讯不会通知管理员。
 
-注：当 `moderator.pending_default` 为 `true` 时，noise_mode 为始终开启状态。
+注：当 `content.moderation.pending_default` 为 `true` 时，noise_mode 为始终开启状态。
 
 ## WebHook 回调
 
@@ -287,10 +300,11 @@ admin_notify:
 **Artalk 配置文件**
 
 ```yaml
-admin_notify:
-  webhook:
-    enabled: true
-    url: http://localhost:8080/
+notify:
+  admin:
+    webhook:
+      enabled: true
+      url: http://localhost:8080/
 ```
 
 **Body 数据内容**
@@ -299,8 +313,8 @@ admin_notify:
 
 | Key              | 描述           | 类型   | 备注                                    |
 | ---------------- | -------------- | ------ | --------------------------------------- |
-| `notify_subject` | 通知标题       | String | 对应 admin_notify.notify_subject 配置项 |
-| `notify_body`    | 通知内容       | String | 根据 admin_notify.notify_tpl 模版渲染   |
+| `notify_subject` | 通知标题       | String | 对应 notify.admin.notify_subject 配置项 |
+| `notify_body`    | 通知内容       | String | 根据 notify.admin.notify_tpl 模版渲染   |
 | `comment`        | 评论内容       | Object | 新创建的评论数据对象                    |
 | `parent_comment` | 评论回复的目标 | Object | 如果是根节点评论值为 null               |
 

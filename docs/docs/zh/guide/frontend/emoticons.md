@@ -1,12 +1,13 @@
 # 表情包
 
-你可以在 [控制中心](./sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](../backend/config.md#界面配置-frontend) 或 [环境变量](../env.md#界面配置) 进行配置。
+你可以在 [控制中心](./sidebar.md#设置) 的设置界面修改此配置，也可以通过 [配置文件](../backend/config.md) 或 [环境变量](../env.md#界面配置) 进行配置。
 
-在配置文件中，可在 `frontend.emoticons` 填入表情包列表 URL：
+在配置文件中，可在 `site.frontend.emoticons` 填入表情包列表 URL：
 
 ```yaml
-frontend:
-  emoticons: https://raw.githubusercontent.com/ArtalkJS/Emoticons/master/grps/default.json
+site:
+  frontend:
+    emoticons: https://raw.githubusercontent.com/ArtalkJS/Emoticons/master/grps/default.json
 ```
 
 ## 表情包预设
@@ -22,9 +23,10 @@ Artalk 社区提供许多表情包预设，你能够挑选几套喜欢的表情�
 Artalk 的表情包功能借鉴了其优秀的设计，并且 Artalk 原生适配和兼容 OwO 格式的表情包数据文件，示例如下：
 
 ```yaml
-frontend:
-  emoticons: https://raw.githubusercontent.com/DIYgod/OwO/master/demo/OwO.json
-  # 直接使用 OwO 格式的表情包 ↑↑
+site:
+  frontend:
+    emoticons: https://raw.githubusercontent.com/DIYgod/OwO/master/demo/OwO.json
+    # 直接使用 OwO 格式的表情包 ↑↑
 ```
 
 社区也有许多可以直接使用的 OwO 格式表情包资源，例如：[@2X-ercha/Twikoo-Magic](https://github.com/2X-ercha/Twikoo-Magic)。
