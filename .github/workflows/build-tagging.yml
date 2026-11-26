@@ -20,6 +20,7 @@ permissions:
 jobs:
   tagging:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       version: ${{ env.VERSION }}
     steps:
