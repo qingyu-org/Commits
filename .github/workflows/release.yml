@@ -14,10 +14,17 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: qingyu-release
+  cancel-in-progress: false
 
 jobs:
   release:
+    permissions:
+      contents: write
+      packages: write
     uses: ./.github/workflows/build.yml
     with:
       version: ${{ inputs.version }}

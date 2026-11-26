@@ -2,7 +2,7 @@
 
 set -e
 
-IMAGE_NAME="artalk/artalk-go"
+IMAGE_NAME="ghcr.io/qingyu-org/commits"
 VERSION=$(git describe --tags --abbrev=0 --match 'v*')
 
 if [[ $* == *--push* ]]

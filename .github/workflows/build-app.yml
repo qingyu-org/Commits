@@ -67,7 +67,8 @@ jobs:
           perl -0pi -e "s/owner: ArtalkJS/owner: ${GITHUB_REPOSITORY_OWNER}/g; s/name: Artalk/name: ${REPO_NAME}/g" local/.goreleaser.yml
 
           # changelog
-          git-chglog --config .github/chglog/config.yml ${{ inputs.version }} > local/release-notes.md
+          sed "s/{{VERSION}}/${{ inputs.version }}/g" .github/release-header.md > local/release-notes.md
+          git-chglog --config .github/chglog/config.yml ${{ inputs.version }} >> local/release-notes.md
 
           # copy config file
           cp conf/artalk.example.yml artalk.yml

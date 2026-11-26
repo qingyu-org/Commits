@@ -14,7 +14,11 @@ on:
         type: string
 
 env:
-  DOCKER_IMG: willowgod/commits
+  DOCKER_IMG: ghcr.io/qingyu-org/commits
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
   build_publish:
@@ -40,13 +44,17 @@ jobs:
             type=semver,pattern={{major}}.{{minor}},value=${{ inputs.version }}
             type=raw,value=latest
             type=sha
+          labels: |
+            org.opencontainers.image.source=https://github.com/qingyu-org/Commits
+            org.opencontainers.image.description=Qingyu Comments (Artalk fork) server
 
       # https://github.com/docker/login-action
-      - name: Login to DockerHub
+      - name: Login to GHCR
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
 
       # https://github.com/docker/setup-qemu-action
       - name: Setup QEMU

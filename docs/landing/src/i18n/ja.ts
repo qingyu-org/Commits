@@ -26,7 +26,7 @@ export const ja: MessageSchema = {
   deploy_docker: 'Docker',
   deploy_docker_sub: 'イメージデプロイ',
   deploy_docker_link: 'https://artalk.js.org/guide/deploy.html#docker',
-  docker_hub_link: 'https://hub.docker.com/r/artalk/artalk-go',
+  docker_hub_link: 'https://github.com/qingyu-org/Commits/pkgs/container/commits',
   self_compile_guide_link: 'https://artalk.js.org/develop/contributing.html',
   learn_more: 'さらに詳しく',
   copy: 'コピー',

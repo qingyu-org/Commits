@@ -5,6 +5,9 @@ packages:
 
 onlyBuiltDependencies:
   - esbuild
+  - "@parcel/watcher"
+  - "@swc/core"
+  - unrs-resolver
 
 peerDependencyRules:
   allowedVersions:

@@ -25,7 +25,7 @@ export const en = {
   deploy_docker: 'DOCKER',
   deploy_docker_sub: 'DEPLOYMENT',
   deploy_docker_link: 'https://artalk.js.org/en/guide/deploy.html#docker',
-  docker_hub_link: 'https://hub.docker.com/r/artalk/artalk-go',
+  docker_hub_link: 'https://github.com/qingyu-org/Commits/pkgs/container/commits',
   self_compile_guide_link: 'https://github.com/ArtalkJS/Artalk/blob/master/CONTRIBUTING.md',
   learn_more: 'Learn More',
   copy: 'Copy',

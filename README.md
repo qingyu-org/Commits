@@ -1,19 +1,15 @@
 <p align="center">
-<img src="https://user-images.githubusercontent.com/22412567/171680920-6e74b77c-c565-487b-bff1-4f94976ecbe7.png" alt="Artalk" width="100%">
+<img src="https://user-images.githubusercontent.com/22412567/171680920-6e74b77c-c565-487b-bff1-4f94976ecbe7.png" alt="Qingyu Comments" width="100%">
 </p>
 
-# 清羽评论 (Qingyu Comments)
+# Qingyu Comments
 
-[![npm version](https://img.shields.io/npm/v/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
-[![npm downloads](https://img.shields.io/npm/dt/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
-[![Docker Pulls](https://img.shields.io/docker/pulls/artalk/artalk-go?style=flat-square)](https://hub.docker.com/r/artalk/artalk-go)
+[![Latest Release](https://img.shields.io/github/v/release/qingyu-org/Commits?style=flat-square)](https://github.com/qingyu-org/Commits/releases)
+[![GHCR](https://img.shields.io/badge/ghcr.io-qingyu--org%2Fcommits-blue?style=flat-square)](https://github.com/qingyu-org/Commits/pkgs/container/commits)
 [![Go Reference](https://pkg.go.dev/badge/github.com/artalkjs/artalk/v2.svg)](https://pkg.go.dev/github.com/artalkjs/artalk/v2)
-[![Go Report Card](https://goreportcard.com/badge/github.com/ArtalkJS/Artalk?style=flat-square)](https://goreportcard.com/report/github.com/ArtalkJS/Artalk)
-[![CircleCI](https://img.shields.io/circleci/build/gh/ArtalkJS/Artalk?style=flat-square)](https://circleci.com/gh/ArtalkJS/Artalk/tree/master)
-[![Codecov](https://img.shields.io/codecov/c/gh/ArtalkJS/Artalk?style=flat-square)](https://codecov.io/gh/ArtalkJS/Artalk)
-[![npm bundle size](https://img.shields.io/bundlephobia/minzip/artalk?style=flat-square)](https://bundlephobia.com/package/artalk)
+[![License](https://img.shields.io/github/license/qingyu-org/Commits?style=flat-square)](./LICENSE)
 
-[Homepage](https://artalk.js.org) • [Documentation](https://artalk.js.org/en/guide/deploy.html) • [Latest Release](https://github.com/ArtalkJS/Artalk/releases) • [Changelog](https://github.com/ArtalkJS/Artalk/blob/master/CHANGELOG.md) • [简体中文](./README.zh.md) • [日本語](./README.ja.md)
+[Documentation](https://artalk.js.org/en/guide/deploy.html) • [Releases](https://github.com/qingyu-org/Commits/releases) • [Container images](https://github.com/qingyu-org/Commits/pkgs/container/commits) • [简体中文](./README.zh.md) • [日本語](./README.ja.md)
 
 Artalk is an intuitive yet feature-rich comment system, ready for immediate deployment into any blog, website, or web application.
 
@@ -22,7 +18,7 @@ Artalk is an intuitive yet feature-rich comment system, ready for immediate depl
 - 🐳 One-click deployment via Docker, ensuring ease and speed
 - 🌈 Open-source software, self-hosted with privacy as a priority
 
-This repository is **清羽评论 (Qingyu Comments)**, a self-maintained fork of [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk). The upstream client API and core comment functionality remain compatible; this fork focuses on backend features, the administration console, and self-hosted deployments.
+This repository is **Qingyu Comments**, a self-maintained fork of [ArtalkJS/Artalk](https://github.com/ArtalkJS/Artalk). The upstream client API and core comment functionality remain compatible; this fork focuses on backend features, the administration console, and self-hosted deployments.
 
 > **Read this before upgrading:** you can upgrade from upstream Artalk to this fork, but the fork **does not guarantee following upstream** and **may not be downgradable back to upstream**. The export format is promised to match upstream and comment data migrates cleanly; site visit data such as page PV counts and any UV/access logs collected outside Artalk is not part of the export and may be lost — back up the database file directly if you need it. See “Upgrading, downgrading and data compatibility” below.
 
@@ -78,7 +74,7 @@ An opt-in `security` block (off by default) adds rate limiting, banning and atta
 - IPs that keep tripping inside a configured window are auto-banned; manual and CIDR bans live in `ip_bans`, config-file bans are read-only in the console.
 - Blocked requests are stored in `security_events` (IP region, path, UA, site, account, counts), pruned after a retention period, and aggregated into a report by kind, day, top IPs and top paths.
 - Admins and whitelisted IPs are not counted; only write methods are; the legacy `LimiterGuard` yields when security is enabled so nothing is counted or challenged twice.
-- The console's 安全防护 page owns the `security` block — limits, exempt paths, whitelist and blacklist, bans, report and records — and edits it in place (a YAML patch that preserves comments, applied without a restart). Captcha settings (enable, provider, keys) are site configuration and live under 站点配置 → 验证码, stored as `site.captcha`. 系统设置 no longer lists either block.
+- The console's **Security** page owns the `security` block — limits, exempt paths, whitelist and blacklist, bans, report and records — and edits it in place (a YAML patch that preserves comments, applied without a restart). Captcha settings (enable, provider, keys) are site configuration and live under **Site settings → Captcha**, stored as `site.captcha`. **System settings** no longer lists either block.
 
 ### Administration console
 
@@ -97,11 +93,11 @@ An opt-in `security` block (off by default) adds rate limiting, banning and atta
 
 ### Other fork-specific changes
 
-- Moderation and AI assistant logs, review actions, dashboard pages, and a Chinese-default administration console.
+- Moderation and AI assistant logs, review actions, dashboard pages, and an administration console that defaults to Chinese and ships nine locales.
 - Generic OAuth 2.0 login and OIDC SSO token exchange.
 - Direct Lsky Pro image hosting uploads, while Upgit remains available.
 - Separate IPv6 ip2region database configuration.
-- Fork-specific CI/CD and Docker publishing workflows, with releases triggered manually.
+- Fork-specific CI/CD and Docker publishing workflows. Releases are triggered manually, and container images are published to GitHub Container Registry.
 
 The upstream comment API and basic capabilities remain available, including Markdown, nested comments, multi-site management, notifications, CAPTCHA, keyword moderation, database options, Docker deployment, localization, dark mode, lazy loading, lightbox support, and IP region display.
 
@@ -159,7 +155,7 @@ After rebasing, review conflicts in the moderation pipeline, configuration metad
 
 ## Installation
 
-Deploy Artalk Server with Docker in one step:
+Deploy the Qingyu Comments server with Docker in one step:
 
 ```bash
 docker run -d \
@@ -168,9 +164,20 @@ docker run -d \
     -v $(pwd)/data:/data \
     -e "TZ=America/New_York" \
     -e "ATK_SERVER_LOCALE=en" \
-    -e "ATK_SITE_NAME=Artalk Blog" \
+    -e "ATK_SITE_NAME=Qingyu Comments" \
     -e "ATK_SITE_URL=https://example.com" \
-    artalk/artalk-go
+    ghcr.io/qingyu-org/commits:latest
+```
+
+Container images are published to GitHub Container Registry:
+
+- `ghcr.io/qingyu-org/commits:latest`
+- `ghcr.io/qingyu-org/commits:<version>`
+
+The old Docker Hub image (`willowgod/commits`) is no longer updated. If `ghcr.io` is slow or unavailable in mainland China, try the mirror:
+
+```bash
+docker pull ghcr.jnu.edu.cn/qingyu-org/commits:latest
 ```
 
 Integrate Artalk Client into your webpage:
@@ -180,7 +187,7 @@ Integrate Artalk Client into your webpage:
 ```ts
 Artalk.init({
   el:      '#Comments',
-  site:    'Artalk Blog',
+  site:    'Qingyu Comments',
   server:  'https://artalk.example.com',
   pageKey: '/2018/10/02/hello-world.html'
 })
@@ -202,26 +209,12 @@ See [Development](https://artalk.js.org/en/develop/) and [Contributing](./CONTRI
 
 Your contributions enrich the open-source community, fostering learning, inspiration, and innovation. We deeply value your involvement. Thank you for being a vital part of our community! 🥰
 
-[![](https://contrib.rocks/image?repo=ArtalkJS/Artalk)](https://github.com/ArtalkJS/Artalk/graphs/contributors)
+[![](https://contrib.rocks/image?repo=qingyu-org/Commits)](https://github.com/qingyu-org/Commits/graphs/contributors)
 
-## Supporters
+## Stargazers
 
-[![Stargazers repo roster for @ArtalkJS/Artalk](https://reporoster.com/stars/ArtalkJS/Artalk)](https://github.com/ArtalkJS/Artalk/stargazers)
-
-## Repobeats Analytics
-
-![Alt](https://repobeats.axiom.co/api/embed/a9fc9191ac561bc5a8ee2cddc81e635ecaebafb6.svg 'Repobeats analytics image')
-
-## Stargazers over time
-
-<a href="https://trendshift.io/repositories/6290" target="_blank"><img src="https://trendshift.io/api/badge/repositories/6290" alt="ArtalkJS%2FArtalk | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
-[![Stargazers over time](https://starchart.cc/ArtalkJS/Artalk.svg)](https://starchart.cc/ArtalkJS/Artalk)
+[![Stargazers repo roster for @qingyu-org/Commits](https://reporoster.com/stars/qingyu-org/Commits)](https://github.com/qingyu-org/Commits/stargazers)
 
 ## License
 
 [MIT](./LICENSE)
-
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FArtalkJS%2FArtalk.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FArtalkJS%2FArtalk?ref=badge_shield)
-
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FArtalkJS%2FArtalk.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FArtalkJS%2FArtalk?ref=badge_large)

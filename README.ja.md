@@ -4,16 +4,12 @@
 
 # 清羽评论 (Qingyu Comments)
 
-[![npm version](https://img.shields.io/npm/v/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
-[![npm downloads](https://img.shields.io/npm/dt/artalk.svg?style=flat-square)](https://www.npmjs.com/package/artalk)
-[![Docker Pulls](https://img.shields.io/docker/pulls/artalk/artalk-go?style=flat-square)](https://hub.docker.com/r/artalk/artalk-go)
+[![Latest Release](https://img.shields.io/github/v/release/qingyu-org/Commits?style=flat-square)](https://github.com/qingyu-org/Commits/releases)
+[![GHCR](https://img.shields.io/badge/ghcr.io-qingyu--org%2Fcommits-blue?style=flat-square)](https://github.com/qingyu-org/Commits/pkgs/container/commits)
 [![Go Reference](https://pkg.go.dev/badge/github.com/artalkjs/artalk/v2.svg)](https://pkg.go.dev/github.com/artalkjs/artalk/v2)
-[![Go Report Card](https://goreportcard.com/badge/github.com/ArtalkJS/Artalk?style=flat-square)](https://goreportcard.com/report/github.com/ArtalkJS/Artalk)
-[![CircleCI](https://img.shields.io/circleci/build/gh/ArtalkJS/Artalk?style=flat-square)](https://circleci.com/gh/ArtalkJS/Artalk/tree/master)
-[![Codecov](https://img.shields.io/codecov/c/gh/ArtalkJS/Artalk?style=flat-square)](https://codecov.io/gh/ArtalkJS/Artalk)
-[![npm bundle size](https://img.shields.io/bundlephobia/minzip/artalk?style=flat-square)](https://bundlephobia.com/package/artalk)
+[![License](https://img.shields.io/github/license/qingyu-org/Commits?style=flat-square)](./LICENSE)
 
-[ホームページ](https://artalk.js.org) • [ドキュメント](https://artalk.js.org/en/guide/deploy.html) • [最新リリース](https://github.com/ArtalkJS/Artalk/releases) • [変更履歴](https://github.com/ArtalkJS/Artalk/blob/master/CHANGELOG.md) • [English](./README.md) • [简体中文](./README.zh.md)
+[ホームページ](https://artalk.js.org) • [ドキュメント](https://artalk.js.org/en/guide/deploy.html) • [リリース](https://github.com/qingyu-org/Commits/releases) • [コンテナイメージ](https://github.com/qingyu-org/Commits/pkgs/container/commits) • [English](./README.md) • [简体中文](./README.zh.md)
 
 Artalk は直感的かつ高機能なコメントシステムで、あらゆるブログ、ウェブサイト、ウェブアプリケーションにすぐに導入できます。
 
@@ -93,7 +89,7 @@ Artalk は直感的かつ高機能なコメントシステムで、あらゆる�
 - 汎用 OAuth 2.0 ログインと OIDC SSO トークン交換。
 - Upgit を残したまま、Lsky Pro への直接画像アップロードに対応。
 - IPv6 用 ip2region データベースを個別に設定可能。
-- Fork 向けの CI/CD と Docker 公開ワークフロー。リリースは手動実行です。
+- Fork 向けの CI/CD と Docker 公開ワークフロー。リリースは手動で実行し、コンテナイメージは GitHub Container Registry に公開します。
 
 Markdown、ネストされたコメント、マルチサイト、通知、CAPTCHA、キーワードモデレーション、各種データベース、Docker、ローカライズ、ダークモード、遅延読み込み、ライトボックス、IP 地域表示など、上流の基本機能は引き続き利用できます。
 
@@ -160,9 +156,20 @@ docker run -d \
     -v $(pwd)/data:/data \
     -e "TZ=America/New_York" \
     -e "ATK_SERVER_LOCALE=en" \
-    -e "ATK_SITE_NAME=Artalk Blog" \
+    -e "ATK_SITE_NAME=Qingyu Comments" \
     -e "ATK_SITE_URL=https://example.com" \
-    artalk/artalk-go
+    ghcr.io/qingyu-org/commits:latest
+```
+
+コンテナイメージは GitHub Container Registry で公開しています：
+
+- `ghcr.io/qingyu-org/commits:latest`
+- `ghcr.io/qingyu-org/commits:<version>`
+
+旧 Docker Hub イメージ（`willowgod/commits`）は更新を停止しました。中国本土で `ghcr.io` が遅い場合は、ミラーを試してください：
+
+```bash
+docker pull ghcr.jnu.edu.cn/qingyu-org/commits:latest
 ```
 
 Artalk クライアントをウェブページに組み込む:
@@ -172,7 +179,7 @@ Artalk クライアントをウェブページに組み込む:
 ```ts
 Artalk.init({
   el:      '#Comments',
-  site:    'Artalk Blog',
+  site:    'Qingyu Comments',
   server:  'https://artalk.example.com',
   pageKey: '/2018/10/02/hello-world.html'
 })

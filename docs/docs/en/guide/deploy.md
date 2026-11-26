@@ -19,10 +19,14 @@ docker run -d \
     -e "ATK_SERVER_LOCALE=en" \
     -e "ATK_SITE_NAME=Artalk Blog" \
     -e "ATK_SITE_URL=https://example.com" \
-    artalk/artalk-go
+    ghcr.io/qingyu-org/commits:latest
 ```
 
 (Tip: We also provide a [Docker Compose](#docker-compose) configuration file).
+
+::: tip Docker images
+Images are published to GitHub Container Registry: `ghcr.io/qingyu-org/commits`. The old Docker Hub image is no longer updated; if `ghcr.io` is slow or unavailable in mainland China, try `ghcr.jnu.edu.cn/qingyu-org/commits:latest`.
+:::
 
 Run the command to create an admin account:
 
@@ -136,7 +140,7 @@ version: '3.8'
 services:
   artalk:
     container_name: artalk
-    image: artalk/artalk-go
+    image: ghcr.io/qingyu-org/commits:latest
     restart: unless-stopped
     ports:
       - 8080:23366

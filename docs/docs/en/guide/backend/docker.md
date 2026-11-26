@@ -1,13 +1,21 @@
 # Docker
 
-Artalk provides Docker images for the backend program to accelerate the deployment process and offer a good deployment experience.
+Qingyu Comments provides Docker images for the backend program to accelerate the deployment process and offer a good deployment experience.
 
-The [Docker Hub](https://hub.docker.com/r/artalk/artalk-go) image versions are kept in sync with the [Releases](https://github.com/ArtalkJS/Artalk/releases) in the code repository.
+Images are published to GitHub Container Registry as `ghcr.io/qingyu-org/commits`, and their versions are kept in sync with the [Releases](https://github.com/qingyu-org/Commits/releases). The old Docker Hub image (`willowgod/commits`) is no longer updated.
 
 ## Pulling the Image
 
 ```bash
-docker pull artalk/artalk-go
+docker pull ghcr.io/qingyu-org/commits:latest
+```
+
+## Mainland China Mirror
+
+If `ghcr.io` is slow, try the mirror:
+
+```bash
+docker pull ghcr.jnu.edu.cn/qingyu-org/commits:latest
 ```
 
 ## Creating the Container
@@ -21,7 +29,7 @@ It is recommended to use Docker Compose. Refer to the steps on the [Program Depl
 ## Generating the Configuration File
 
 ```bash
-docker run -it -v $(pwd)/data:/data --rm artalk/artalk-go gen config data/artalk.yml
+docker run -it -v $(pwd)/data:/data --rm ghcr.io/qingyu-org/commits:latest gen config data/artalk.yml
 ```
 
 ## Restart
@@ -63,27 +71,19 @@ docker-compose up -d
 ```bash
 docker stop artalk
 docker rm artalk
-docker pull artalk/artalk-go
+docker pull ghcr.io/qingyu-org/commits:latest
 ```
 
 ::: tip
-For breaking changes, please refer to the update notes in the version changelog: [CHANGELOG.md](https://github.com/ArtalkJS/Artalk/blob/master/CHANGELOG.md)
+For breaking changes, refer to the release notes: [Releases](https://github.com/qingyu-org/Commits/releases)
 :::
-
-## Testing Version
-
-The nightly image is a testing version that is updated daily and automatically built from the latest code in the repository.
-
-```bash
-docker pull artalk/artalk-go:nightly
-```
 
 ## Historical Versions
 
 Images are automatically built and released with the repository tags. You can pull images of different versions.
 
 ```bash
-docker pull artalk/artalk-go:<version>
+docker pull ghcr.io/qingyu-org/commits:<version>
 ```
 
 ## Entering the Container
@@ -98,4 +98,4 @@ docker exec -it artalk bash
 
 ## Multi-Platform Compatibility
 
-The Docker image currently only provides builds for x86 and arm64 architectures. For more platform architectures, please download the binary build and deploy it using the [Binary Deployment](../deploy.md#binary) method.
+Docker images are provided for linux/amd64 and linux/arm64. For more platforms, download the binary build and deploy it using the [Binary Deployment](../deploy.md#binary) method.
